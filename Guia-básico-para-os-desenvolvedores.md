@@ -1,4 +1,3 @@
-# Guia básico para os desenvolvedores
 1. [encontro 1: introdução](#encontro-1-introdução)
    1. Tecnologias envolvidas
    2. [Entidades principais e secundárias e diagrama de relacionamento de entidade](#entidades-principais-e-secundárias-e-diagrama-de-relacionamento-de-entidade)
