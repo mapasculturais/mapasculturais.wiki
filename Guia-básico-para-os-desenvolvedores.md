@@ -23,16 +23,16 @@
    2. em construção...
 
 
-## Encontro 1: Introdução
+# Encontro 1: Introdução
 O intuito do primeiro encontro é prepara o desenvolvedor para a jornada que se inicia. Considera-se que o desenvolvedor possua conhecimento ao menos intermediário de PHP, orientação a objetos, Git e SQL (PostgresSQL) e tenha o docker e o docker-compose funcionando em seu computador, de preferência em ambiente Linux ou MacOS.
 
-### Tecnologias envolvidas
+## Tecnologias envolvidas
 No backend o Mapas Culturais é desenvolvido em PHP utilizando o [Slim v2](https://www.slimframework.com/docs/v2/) como microframework e o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, entre outras bibliotecas.
 
 No frontend são utilizados o [AngularJS](https://angularjs.org/), [xeditable](https://vitalets.github.io/x-editable/) e [leaflet](https://leafletjs.com/), entre outras bibliotecas.
 
 
-### Entidades principais e auxiliares e diagrama de relacionamento de entidade
+## Entidades principais e auxiliares e diagrama de relacionamento de entidade
 São seis as entidades principais, em torno das quais toda a plataforma é desenvolvida:
 
 - [Agent](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Agent.php) - Agentes
@@ -51,7 +51,7 @@ Cada uma das entidades principais conta com uma entidade auxiliar para salvament
 Diagrama de Relacionamento de Entidade
 ![Diagrama de Relacionamento de Entidade](https://github.com/mapasculturais/mapasculturais/raw/develop/documentation/ERD.png)
 
-### Subindo ambiente de desenvolvimento
+## Subindo ambiente de desenvolvimento
 Após clonar o [repositório](https://github.com/mapasculturais/mapasculturais/) do Mapas Culturais, entre pela linha de comando na pasta [dev-scripts](https://github.com/mapasculturais/mapasculturais/tree/develop/dev-scripts) e execute o script [start-dev.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/dev-scripts/start-dev.sh). Este script utiliza o Docker Compose para iniciar o ambiente utilizando o [Dockerfile de desenvolvimento](https://github.com/mapasculturais/mapasculturais/blob/develop/compose/local/Dockerfile), que é baseado no php7.2-cli e se utiliza do built-in web server do php e assim possibilitando a utilização do [PsySH](https://psysh.org/) no desenvolvimento.
 
 ```
@@ -74,7 +74,7 @@ Document root is /var/www/html
 
 Após a inicialização, a aplicação estará rodando e *ouvindo* a porta 80 de seu computador. Acesse http://localhost/ em seu navegador.
 
-### Script `shell.sh` e breakpoint com `eval(\psy\sh())`
+## Script `shell.sh` e breakpoint com `eval(\psy\sh())`
 Também na pasta `dev-scripts` há o script `shell.sh`, que inicializa um console para debug interativo da aplicação, contendo algumas funções auxiliares para facilitar o debug da aplicação, como por exemplo a função `login`. Para executar este script é necessário que a aplicação já esteja rodando com o script `start-dev.sh`.
 
 ```
@@ -141,7 +141,7 @@ Você pode inspecionar uma variável digitando o nome dela, por exemplo o `$app-
    ]
 ```
 
-### Ciclo de vida da aplicação
+## Ciclo de vida da aplicação
 Todas as requisições se iniciam no arquivo [src/index.php](https://github.com/mapasculturais/mapasculturais/blob/develop/src/index.php) que é responsável por fazer o bootstrap da aplicação (definir uma série de [constantes](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap-common.php#L2), inicializar o [autoloader](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap.php#L4) de classes, ler o arquivo de [configuração](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap.php#L13) e [instanciar e inicializar](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap.php#L23) o objeto da aplicação) e [executar aplicação](https://github.com/mapasculturais/mapasculturais/blob/develop/src/index.php#L4)
 
 Durante a inicialização da aplicação são executadas as seguintes operações, nesta ordem:
@@ -173,7 +173,7 @@ Após a inicializaçào, a requisição é encaminhada para o [gerenciador de ro
 
 Uma vez no controlador, este poderá renderizar uma visão utilizando o método `$this->render('template-name');`, retornar um JSON utilizando o método `$this->json(['data' => 'value']);`, retornar um JSON de erro utilizando o método `$this->errorJson(['errorData' => 'value'], 400);`, retornar 404 utilizando `$app->pass()`, permissão negada utilizando `throw new \MapasCulturais\Exceptions\PermissionDenied`, etc
 
-### Visão geral dos hooks, como habilitar os logs e como utilizar
+## Visão geral dos hooks, como habilitar os logs e como utilizar
 Para habilitar o log dos hooks chamados na requisição, utilize a chave de configuração `app.log.hook` da seguinte maneira:
 - `true` para habilitar o log de todos os hooks
 - `'agent'` habilita o log de todos os hooks que tenham a palavra `agent`
@@ -182,14 +182,14 @@ _a configuração aceita expressões regulares e é case sensitive_
 
 @TODO: exemplos de utilização dos hooks
 
-## Encontro 2: Entidades
+# Encontro 2: Entidades
 em construção
 
-## Encontro 3: Controladores
+# Encontro 3: Controladores
 em construção
 
-## Encontro 4: Temas
+# Encontro 4: Temas
 em construção
 
-## Encontro 5: Plugins
+# Encontro 5: Plugins
 em construção
