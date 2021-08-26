@@ -4,9 +4,9 @@
    3. [Subindo ambiente de desenvolvimento](#subindo-ambiente-de-desenvolvimento)
    4. [Script `shell.sh` e breakpoint com `eval(\psy\sh())`](#script-shellsh-e-breakpoint-com-evalpsysh)
    5. [Ciclo de vida da aplicação](#ciclo-de-vida-da-aplicação)
-   6. [Visão geral dos hooks, como habilitar os logs e como utilizar](#visão-geral-dos-hooks-como-habilitar-os-logs-e-como-utilizar)
+   6. [Visão geral dos hooks](#visão-geral-dos-hooks)
 2. [encontro 2: entidades](#encontro-2-entidades)
-   1. trabalhando com entidades (CRUD, os repositórios)
+   1. [trabalhando com entidades (CRUD e os repositórios)](#trabalhando-com-entidades-crud-e-os-repositórios)
    2. permissões no nível do modelo e diagrama de permissões
    3. metadados, taxonomias e termos, arquivos
    4. traits de entidades
@@ -173,17 +173,160 @@ Após a inicializaçào, a requisição é encaminhada para o [gerenciador de ro
 
 Uma vez no controlador, este poderá renderizar uma visão utilizando o método `$this->render('template-name');`, retornar um JSON utilizando o método `$this->json(['data' => 'value']);`, retornar um JSON de erro utilizando o método `$this->errorJson(['errorData' => 'value'], 400);`, retornar 404 utilizando `$app->pass()`, permissão negada utilizando `throw new \MapasCulturais\Exceptions\PermissionDenied`, etc
 
-## Visão geral dos hooks, como habilitar os logs e como utilizar
+## Visão geral dos hooks
+Hooking (enganchar em inglês) é a forma que o Mapas Culturais oferece ao desenvolvedor para que ele possa alterar ou estender o comportamento padrão da aplicação, sem que para isso ele precise modificar seu código. Há hooks espalhados por toda a aplicação e estes estão divididos basicamente em 2 grandes grupos: os hooks de template (template hooks), que como o nome diz são definidos nos arquivos de template dos temas, plugins ou módulos, e os hooks da aplicação, que são definidos no core da aplicação.
+
+### Template Hooks
+Os template hooks são definidos chamando o método `applyTemplateHook` do tema, que recebe 2 parâmetros para nomear o hook (`$name` e `$sufix`), além dos argumentos que serão passados para o callback *enganchado*. Os hooks definidos por este método receberão o nome `template(controllerId.actionName.nome-do-hook):sufix`. Costuma-se utilizar 4 sufixos para cada nome de hook: `before`, `begin`, `end`, `after`, como no exemplo abaixo, possibilitando que sejam incluídos código antes, no início, no fim ou depois da div:
+
+```PHP
+<?php $this->applyTemplateHook('minha-div', 'before') ?>
+<div id='minha-div'>
+   <?php $this->applyTemplateHook('minha-div', 'begin') ?>
+   <!-- aqui vai o conteúdo da div -->
+   <?php $this->applyTemplateHook('minha-div', 'end') ?>
+</div>
+<?php $this->applyTemplateHook('minha-div', 'after') ?>
+```
+### Hooks da aplicação
+Os hooks da aplicação são os que estão espalhados nas classes do core do Mapas Culturais. Estes são definidos utilizando os métodos `applyHook` ou `applyHookBoundTo` da aplicação (classe `MapasCulturais\App`);
+### Habilitando logs de hook
 Para habilitar o log dos hooks chamados na requisição, utilize a chave de configuração `app.log.hook` da seguinte maneira:
 - `true` para habilitar o log de todos os hooks
 - `'agent'` habilita o log de todos os hooks que tenham a palavra `agent`
 - `'(agent|space).save'` habilita log para os hooks que contenham `agent.save` ou `space.save`. 
 _a configuração aceita expressões regulares e é case sensitive_
 
-@TODO: exemplos de utilização dos hooks
+### Utilizando os hooks
+Costuma-se utilizar os hooks no método `_init` do tema, módulo ou plugin, como no exemplo abaixo para adicionar um texto no início da `div#minha-div` na home da aplicação (controller `Site`, action `GET_index`):
 
+```PHP
+$app->hook('template(site.index.minha-div):begin', function () {
+   echo '<p> Texto inserido no início da div </p>';
+});
+```
 # Encontro 2: Entidades
-em construção
+O Mapas Culturais utiliza o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, e para o Doctrine as entidades representam um mapeamento entre o modelo orientado a objetos e o modelo relacional do banco de dados. Uma classe de entidade representa uma tabela enquanto uma instância dessa classe representa uma entrada nesta tabela.
+
+O Mapas Culturais implementa na classe [MapasCulturais\Entity](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entity.php) uma abstração em cima das entidades do Doctrine para facilitar a validação da entidade, as operações CRUD e ao mesmo tempo cuidar das permissões, impedindo que um usuário faça operações e/ou visualize informações que ele não tem permissão. Todas as entidades do mapas estendem esta classe.
+
+Para se aprofundar nas entidades vale a leitura da documentação [Working With Objects](https://www.doctrine-project.org/projects/doctrine-orm/en/2.9/reference/working-with-objects.html#working-with-objects) do Doctrine, lembrando que o Mapas faz uma abstração em cima do Doctrine.
+
+## Trabalhando com entidades (CRUD e os repositórios)
+
+### Operação de inserção
+Para inserir uma nova entrada em uma tabela, ou em outras palavras criar um novo objeto de uma determinada entidade, deve-se instanciar um novo objeto da classe desejada, definir ao menos os atributos obrigatórios e chamar o método `save` do objeto. Você pode também, antes de salvar, verificar se há erros de validação no objeto.
+```PHP
+$agent = new \MapasCulturais\Entities\Agent;
+$agent->name = 'Fulano';
+$agent->type = 1; // agente do tipo individual
+$agent->shortDescription = 'Descrição do fulano';
+
+if (!($errors = $agent->getValidationErrors())) {
+   $agent->save(true); // passar true para o método save faz o flush do objeto no banco de dados
+}
+```
+### Operação de leitura (recuperando entidade do banco de dados)
+Para recuperar um objeto do banco de dados você deve utilizar o repositório da entidade, que pode ser acessada pelo método `repo` da aplicação.
+
+```PHP
+$app = MapasCulturais\App::i();
+
+// pega o agente de id 1
+$agent = $app->repo('Agent')->find(1);
+
+// pega um agente de nome 'Fulano'
+$agent = $app->repo('Agent')->findOneBy(['name' => 'Fulano']);
+
+// pega todos os agentes de nome 'Fulano'
+$agents = $app->repo('Agent')->findBy(['name' => 'Fulano']);
+```
+### Operação de atualização 
+Para modificar um objeto, após recuperá-lo do banco de dados vc deve modificar suas propriedades e utilizar o método `save`.
+
+```PHP
+$app = MapasCulturais\App::i();
+
+// pega o agente de id 1
+$agent = $app->repo('Agent')->find(1);
+$agent->name = 'Ciclano';
+$agent->save(true);
+```
+### Operação de deleção
+Para deletar um objeto vc deve utilizar o método `delete` do mesmo
+
+```PHP
+$app = MapasCulturais\App::i();
+
+// pega o agente de id 1
+$agent = $app->repo('Agent')->find(1);
+$agent->delete(true); 
+```
+## Permissões no nível do modelo e diagrama de permissões
+O sistema de permissões do Mapas Culturais é implementado no nível do modelo. Esta abordagem auxilia na prevenção de bugs, uma vez que o controle do que um usuário pode ver, criar, modificar, ou deletar acontece automaticamente, disparando uma exceção [PermissionDenied](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Exceptions/PermissionDenied.php) quando uma operação não permitida for executada.
+
+Considerando que usuário não está autenticado, o exemplo abaixo disparará a exceção no momento da execução do `save(true)`:
+```PHP
+$app = MapasCulturais\App::i();
+
+// pega o agente de id 1
+$agent = $app->repo('Agent')->find(1);
+
+if ($app->user->is('guest')) {
+   $agent->name = 'Ciclano';
+   $agent->save(true); 
+}
+```
+
+ou do delete:
+
+```PHP
+$agent = $app->repo('Agent')->find(1);
+if ($app->user->is('guest')) {
+   $agent->delete(true);
+}
+```
+
+O mesmo acontece quando um usuário tenta modificar ou apagar um objeto que não lhe pertence e ao qual ele nào tem *controle*.
+
+
+As permissõe são implementadas em funções com o prefixo `canUser` (por exemplo `canUserModify`) e podem ser verificadas através do método `canUser` da entidade.
+
+```PHP
+// se o usuário autenticado pode modificar o objeto $agent, imprime um botão editar
+if ($agent->canUser('modify')) {
+   echo "<button>editar</button>";
+}
+```
+
+Os métodos canUser recebem o usuário ao qual a permissão está sendo testada e devem ser implementados como protegidos:
+
+```PHP
+class Agent {
+   protected function canUserDoSomething($user) {
+      if($user->is('admin')) {
+         return true;
+      } else {
+         return false;
+      }
+   }
+}
+
+$agent->canUser('doSomething'); // retorna true se o usuário logado for admin, false de outra forma
+```
+
+Pode-se verificar a permissão antes de efetuar uma operação utilizando o método `checkPermission`, que dispara uma exceção de `PermissionDenied` quando o método canUser da permissão retornar false. Esta função é muito útil nos controladores, como veremos no próximo encontro.
+
+```PHP
+$agent->checkPermission('doSomething'); // dispara a exceção se o usuário logado não for um admin
+```
+
+### Diagrama de permissões.
+![](https://raw.githubusercontent.com/mapasculturais/mapasculturais/develop/documentation/permiss%C3%B5es.png)
+
+
+## Metadados, taxonomias e termos, arquivos
+## Traits de entidades
 
 # Encontro 3: Controladores
 em construção
