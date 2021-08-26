@@ -5,10 +5,11 @@
    4. [Script `shell.sh` e breakpoint com `eval(\psy\sh())`](#script-shellsh-e-breakpoint-com-evalpsysh)
    5. [Ciclo de vida da aplicação](#ciclo-de-vida-da-aplicação)
    6. [Visão geral dos hooks](#visão-geral-dos-hooks)
+   7. [MagicGetter e MagicSetter]
 2. [encontro 2: entidades](#encontro-2-entidades)
    1. [trabalhando com entidades (CRUD e os repositórios)](#trabalhando-com-entidades-crud-e-os-repositórios)
-   2. permissões no nível do modelo e diagrama de permissões
-   3. metadados, taxonomias e termos, arquivos
+   2. [permissões no nível do modelo e diagrama de permissões](#permissões-no-nível-do-modelo-e-diagrama-de-permissões)
+   3. [metadados, taxonomias e termos, arquivos](#metadados-taxonomias-e-termos-arquivos)
    4. traits de entidades
 3. [encontro 3: controladores](#encontro-3-controladores)
    1. criando uma rota (GET, POST, PUT, PATCH, DELETE, ALL)
@@ -27,7 +28,7 @@
 O intuito do primeiro encontro é prepara o desenvolvedor para a jornada que se inicia. Considera-se que o desenvolvedor possua conhecimento ao menos intermediário de PHP, orientação a objetos, Git e SQL (PostgresSQL) e tenha o docker e o docker-compose funcionando em seu computador, de preferência em ambiente Linux ou MacOS.
 
 ## Tecnologias envolvidas
-No backend o Mapas Culturais é desenvolvido em PHP utilizando o [Slim v2](https://www.slimframework.com/docs/v2/) como microframework e o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, entre outras bibliotecas.
+No backend o Mapas Culturais é desenvolvido em PHP utilizando o [Slim v2](https://www.slimframework.com/docs/v2/) como microframework e o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, entre outras bibliotecas como o [Respect\Validation](https://respect-validation.readthedocs.io/)
 
 No frontend são utilizados o [AngularJS](https://angularjs.org/), [xeditable](https://vitalets.github.io/x-editable/) e [leaflet](https://leafletjs.com/), entre outras bibliotecas.
 
@@ -205,6 +206,31 @@ $app->hook('template(site.index.minha-div):begin', function () {
    echo '<p> Texto inserido no início da div </p>';
 });
 ```
+
+## MagicGetter e MagicSetter
+O Mapas Culturais implementa em dois [traits](https://www.php.net/manual/pt_BR/language.oop5.traits.php) os métodos mágicos [__get](https://www.php.net/manual/pt_BR/language.oop5.overloading.php#object.get) e [__set](https://www.php.net/manual/pt_BR/language.oop5.overloading.php#object.set) da maneira exemplificada abaixo:
+
+```PHP
+class MinhaClasse {
+   use MagicGetter, MagicSetter;
+
+   protected $_nome;
+
+   function getNome() {
+      return $this->_nome;
+   }
+
+   function setNome($val) {
+      $this->_nome = strtoupper($val);
+   }
+}
+
+$obj = new MinhaClasse;
+$obj->nome = 'teste';
+
+echo $obj->nome; // imprimirá 'TESTE';
+```
+
 # Encontro 2: Entidades
 O Mapas Culturais utiliza o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, e para o Doctrine as entidades representam um mapeamento entre o modelo orientado a objetos e o modelo relacional do banco de dados. Uma classe de entidade representa uma tabela enquanto uma instância dessa classe representa uma entrada nesta tabela.
 
@@ -321,12 +347,104 @@ Pode-se verificar a permissão antes de efetuar uma operação utilizando o mét
 $agent->checkPermission('doSomething'); // dispara a exceção se o usuário logado não for um admin
 ```
 
+### Agente Relacionado com Controle (permissão @control)
+@todo
 ### Diagrama de permissões.
 ![](https://raw.githubusercontent.com/mapasculturais/mapasculturais/develop/documentation/permiss%C3%B5es.png)
 
 
 ## Metadados, taxonomias e termos, arquivos
+### Metadados
+Como falado anteriormente, cada entidade principal (agentes, espaços, eventos, projetos, oportunidades e inscrições) conta com uma entidade secundária auxiliar para salvamento de metadados. Diferentemente das outras entidades auxiliares que veremos em seguida, para cada entidade principal temos uma tabela própria para a entidade secundária, por exemplo temos uma tabela `agent_meta` para salvar os metadados dos agentes. A estrutura dessas entidades é a seguinte:
+
+- `id`: int
+- `key`: string
+- `value`: string
+- `owner`: tipo da entidade principal, ou seja Agent, Space, Event, Project, Opportunity ou Registration (mapeado para a coluna `object_id`)
+
+Os metadados das entidades precisam ser registrados antes de serem utilizados. No método `register` de plugins ou temas podemos registrar metadados da seguinte maneira:
+
+```PHP
+function register() {
+   $this->registerAgentMetadata('numeroDeFilhos', [
+      'label' => 'Metadado para salvar a informação de quantos filhos o agente tem',
+      'type' => 'number',
+      // campo privado, somente quem puder ver dados privados ($agent->canUser('viewPrivateData')) poderá ver esta informação
+      'private' => true,
+      'default' => 0,
+      'validations' => [
+            'required' => 'O número de filhos é obrigatório',
+            // sintaxe do Respect/Validation
+            'v::intVal()->positive()' => 'O número de filhos deve ser um número inteiro positivo'
+      ],
+      'serialize' => function ($val) { 
+         return (string) (int) $val;
+      },
+      'unserialize' => function ($val) {
+         return (int) $val;
+      }
+   ])
+}
+```
+
+Os seguintes métodos estão disponíveis para utilização em Plugins, Módulos e Temas:
+
+- `registerAgentMetadata`
+- `registerEventMetadata`
+- `registerOpportunityMetadata`
+- `registerProjectMetadata`
+- `registerRegistrationMetadata`
+- `registerSealMetadata`
+- `registerSpaceMetadata`
+- `registerUserMetadata`
+
+Opós registrar o metadado, vc pode utilizá-lo como se fosse um atributo do objeto, usando a chave registrada diretamente:
+
+```PHP
+$agent->numeroDeFilhos = 4;
+$agent->save();
+
+echo $agent->numeroDeFilhos;
+```
+
+É importante utilizar os metadados dessa maneira pois é nesta implementação que é feita a verificação das permissões para visualização dos metadados privados, ou seja, NÃO é uma boa prática acessar os metadados através do getter `getMetadata`.
+
+### Taxonomias e Termos
+A implementação das taxonomias é feita em torno das entidades [Term](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Term.php) e [TermRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/TermRelation.php) e do trait [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php).
+
+Uma vez registrada uma taxonomia, vc pode acessar e definir os termos que uma entidade principal utiliza desta taxonomia da seguinte maneira, utilizando como exemplo a taxonomia `tag`:
+
+```PHP
+$tags = $agent->terms['tag'];
+$tags[] = 'mapas'; 
+$agent->terms['tag'] = $tags;
+
+$agent->save();
+```
+A operação do exemplo acima adicionará uma entrada na tabela `term` para o termo *mapas* da taxonomia `tag` (somente se ainda não houver o termo) e outra entrada na tabela `term_relation` relacionando entre o termo criado ao agente
+
+### Arquivos
+@todo
 ## Traits de entidades
+Os seguintes traits estão disponíveis e são utilizados nas diversas entidades:
+- [EntityAgentRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityAgentRelation.php)
+- [EntityArchive](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityArchive.php)
+- [EntityAvatar](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityAvatar.php)
+- [EntityDraft](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityDraft.php)
+- [EntityFiles](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityFiles.php)
+- [EntityGeoLocation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityGeoLocation.php)
+- [EntityMetaLists](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityMetaLists.php)
+- [EntityMetadata](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityMetadata.php)
+- [EntityNested](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityNested.php)
+- [EntityOpportunities](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityOpportunities.php)
+- [EntityOriginSubsite](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityOriginSubsite.php)
+- [EntityOwnerAgent](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityOwnerAgent.php)
+- [EntityPermissionCache](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityPermissionCache.php)
+- [EntityRevision](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityRevision.php)
+- [EntitySealRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntitySealRelation.php)
+- [EntitySoftDelete](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntitySoftDelete.php)
+- [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php)
+- [EntityTypes](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityTypes.php)
 
 # Encontro 3: Controladores
 em construção
