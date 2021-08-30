@@ -36,24 +36,24 @@ No frontend são utilizados o [AngularJS](https://angularjs.org/), [xeditable](h
 ## Entidades principais e auxiliares e diagrama de relacionamento de entidade
 São seis as entidades principais, em torno das quais toda a plataforma é desenvolvida:
 
-- [Agent](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Agent.php) - Agentes
-- [Space](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Space.php) - Espaços 
-- [Event](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Event.php) - Eventos
-- [Project](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Project.php) - Projetos
-- [Opportunity](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Opportunity.php) - Oportunidades
-- [Registration](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Registration.php) - Inscrições
+- [Agent](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Agent.php) - Agentes
+- [Space](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Space.php) - Espaços 
+- [Event](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Event.php) - Eventos
+- [Project](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Project.php) - Projetos
+- [Opportunity](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Opportunity.php) - Oportunidades
+- [Registration](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Registration.php) - Inscrições
   
-Cada uma das entidades principais conta com uma entidade auxiliar para salvamento de metadados ([AgentMeta](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/AgentMeta.php), [SpaceMeta](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/SpaceMeta.php), [EventMeta](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/EventMeta.php), [ProjectMeta](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/ProjectMeta.php), [OpportunityMeta](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/OpportunityMeta.php), [RegistrationMeta](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/RegistrationMeta.php)) além das entidades secundárias que auxiliam no desenvolvimento das funcionalidades, como por exemplo as mais importantes listadas abaixo:
-- [File](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/File.php) - Arquivos
-- [Term](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Term.php) e [TermRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/TermRelation.php) - Termos de taxonomias
-- [AgentRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/AgentRelation.php) - Agentes relacionados
-- [PermissionCache](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/PermissionCache.php) e [PermissionCachePending](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/PermissionCachePending.php) - Cache de permissão
+Cada uma das entidades principais conta com uma entidade auxiliar para salvamento de metadados ([AgentMeta](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/AgentMeta.php), [SpaceMeta](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/SpaceMeta.php), [EventMeta](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/EventMeta.php), [ProjectMeta](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/ProjectMeta.php), [OpportunityMeta](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/OpportunityMeta.php), [RegistrationMeta](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/RegistrationMeta.php)) além das entidades secundárias que auxiliam no desenvolvimento das funcionalidades, como por exemplo as mais importantes listadas abaixo:
+- [File](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/File.php) - Arquivos
+- [Term](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Term.php) e [TermRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/TermRelation.php) - Termos de taxonomias
+- [AgentRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/AgentRelation.php) - Agentes relacionados
+- [PermissionCache](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/PermissionCache.php) e [PermissionCachePending](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/PermissionCachePending.php) - Cache de permissão
 
 Diagrama de Relacionamento de Entidade
 ![Diagrama de Relacionamento de Entidade](https://github.com/mapasculturais/mapasculturais/raw/develop/documentation/ERD.png)
 
 ## Subindo ambiente de desenvolvimento
-Após clonar o [repositório](https://github.com/mapasculturais/mapasculturais/) do Mapas Culturais, entre pela linha de comando na pasta [dev-scripts](https://github.com/mapasculturais/mapasculturais/tree/develop/dev-scripts) e execute o script [start-dev.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/dev-scripts/start-dev.sh). Este script utiliza o Docker Compose para iniciar o ambiente utilizando o [Dockerfile de desenvolvimento](https://github.com/mapasculturais/mapasculturais/blob/develop/compose/local/Dockerfile), que é baseado no php7.2-cli e se utiliza do built-in web server do php e assim possibilitando a utilização do [PsySH](https://psysh.org/) no desenvolvimento.
+Após clonar o [repositório](https://github.com/mapasculturais/mapasculturais/) do Mapas Culturais, entre pela linha de comando na pasta [dev-scripts](https://github.com/mapasculturais/mapasculturais/tree/develop/dev-scripts) e execute o script [start-dev.sh](https://github.com/mapasculturais/mapasculturais/blob/master/dev-scripts/start-dev.sh). Este script utiliza o Docker Compose para iniciar o ambiente utilizando o [Dockerfile de desenvolvimento](https://github.com/mapasculturais/mapasculturais/blob/master/compose/local/Dockerfile), que é baseado no php7.2-cli e se utiliza do built-in web server do php e assim possibilitando a utilização do [PsySH](https://psysh.org/) no desenvolvimento.
 
 ```
 dev-scripts]$ ./start-dev.sh
@@ -143,7 +143,7 @@ Você pode inspecionar uma variável digitando o nome dela, por exemplo o `$app-
 ```
 
 ## Ciclo de vida da aplicação
-Todas as requisições se iniciam no arquivo [src/index.php](https://github.com/mapasculturais/mapasculturais/blob/develop/src/index.php) que é responsável por fazer o bootstrap da aplicação (definir uma série de [constantes](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap-common.php#L2), inicializar o [autoloader](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap.php#L4) de classes, ler o arquivo de [configuração](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap.php#L13) e [instanciar e inicializar](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/bootstrap.php#L23) o objeto da aplicação) e [executar aplicação](https://github.com/mapasculturais/mapasculturais/blob/develop/src/index.php#L4)
+Todas as requisições se iniciam no arquivo [src/index.php](https://github.com/mapasculturais/mapasculturais/blob/master/src/index.php) que é responsável por fazer o bootstrap da aplicação (definir uma série de [constantes](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/bootstrap-common.php#L2), inicializar o [autoloader](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/bootstrap.php#L4) de classes, ler o arquivo de [configuração](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/bootstrap.php#L13) e [instanciar e inicializar](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/bootstrap.php#L23) o objeto da aplicação) e [executar aplicação](https://github.com/mapasculturais/mapasculturais/blob/master/src/index.php#L4)
 
 Durante a inicialização da aplicação são executadas as seguintes operações, nesta ordem:
 1. inicialização da sessão
@@ -170,7 +170,7 @@ Durante a inicialização da aplicação são executadas as seguintes operaçõe
 14. inicialização do autenticador
 15. inicialização do tema
 
-Após a inicializaçào, a requisição é encaminhada para o [gerenciador de rotas](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/RoutesManager.php) que decidirá para qual [controller e action a requisiçào seguirá](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/RoutesManager.php#L106).
+Após a inicializaçào, a requisição é encaminhada para o [gerenciador de rotas](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/RoutesManager.php) que decidirá para qual [controller e action a requisiçào seguirá](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/RoutesManager.php#L106).
 
 Uma vez no controlador, este poderá renderizar uma visão utilizando o método `$this->render('template-name');`, retornar um JSON utilizando o método `$this->json(['data' => 'value']);`, retornar um JSON de erro utilizando o método `$this->errorJson(['errorData' => 'value'], 400);`, retornar 404 utilizando `$app->pass()`, permissão negada utilizando `throw new \MapasCulturais\Exceptions\PermissionDenied`, etc
 
@@ -234,7 +234,7 @@ echo $obj->nome; // imprimirá 'TESTE';
 # Encontro 2: Entidades
 O Mapas Culturais utiliza o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, e para o Doctrine as entidades representam um mapeamento entre o modelo orientado a objetos e o modelo relacional do banco de dados. Uma classe de entidade representa uma tabela enquanto uma instância dessa classe representa uma entrada nesta tabela.
 
-O Mapas Culturais implementa na classe [MapasCulturais\Entity](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entity.php) uma abstração em cima das entidades do Doctrine para facilitar a validação da entidade, as operações CRUD e ao mesmo tempo cuidar das permissões, impedindo que um usuário faça operações e/ou visualize informações que ele não tem permissão. Todas as entidades do mapas estendem esta classe.
+O Mapas Culturais implementa na classe [MapasCulturais\Entity](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entity.php) uma abstração em cima das entidades do Doctrine para facilitar a validação da entidade, as operações CRUD e ao mesmo tempo cuidar das permissões, impedindo que um usuário faça operações e/ou visualize informações que ele não tem permissão. Todas as entidades do mapas estendem esta classe.
 
 Para se aprofundar nas entidades vale a leitura da documentação [Working With Objects](https://www.doctrine-project.org/projects/doctrine-orm/en/2.9/reference/working-with-objects.html#working-with-objects) do Doctrine, lembrando que o Mapas faz uma abstração em cima do Doctrine.
 
@@ -289,7 +289,7 @@ $agent = $app->repo('Agent')->find(1);
 $agent->delete(true); 
 ```
 ## Permissões no nível do modelo e diagrama de permissões
-O sistema de permissões do Mapas Culturais é implementado no nível do modelo. Esta abordagem auxilia na prevenção de bugs, uma vez que o controle do que um usuário pode ver, criar, modificar, ou deletar acontece automaticamente, disparando uma exceção [PermissionDenied](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Exceptions/PermissionDenied.php) quando uma operação não permitida for executada.
+O sistema de permissões do Mapas Culturais é implementado no nível do modelo. Esta abordagem auxilia na prevenção de bugs, uma vez que o controle do que um usuário pode ver, criar, modificar, ou deletar acontece automaticamente, disparando uma exceção [PermissionDenied](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Exceptions/PermissionDenied.php) quando uma operação não permitida for executada.
 
 Considerando que usuário não está autenticado, o exemplo abaixo disparará a exceção no momento da execução do `save(true)`:
 ```PHP
@@ -410,7 +410,7 @@ echo $agent->numeroDeFilhos;
 É importante utilizar os metadados dessa maneira pois é nesta implementação que é feita a verificação das permissões para visualização dos metadados privados, ou seja, NÃO é uma boa prática acessar os metadados através do getter `getMetadata`.
 
 ### Taxonomias e Termos
-A implementação das taxonomias é feita em torno das entidades [Term](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/Term.php) e [TermRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Entities/TermRelation.php) e do trait [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php).
+A implementação das taxonomias é feita em torno das entidades [Term](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/Term.php) e [TermRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/TermRelation.php) e do trait [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php).
 
 Uma vez registrada uma taxonomia, vc pode acessar e definir os termos que uma entidade principal utiliza desta taxonomia da seguinte maneira, utilizando como exemplo a taxonomia `tag`:
 
@@ -427,24 +427,24 @@ A operação do exemplo acima adicionará uma entrada na tabela `term` para o te
 @todo
 ## Traits de entidades
 Os seguintes traits estão disponíveis e são utilizados nas diversas entidades:
-- [EntityAgentRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityAgentRelation.php)
-- [EntityArchive](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityArchive.php)
-- [EntityAvatar](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityAvatar.php)
-- [EntityDraft](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityDraft.php)
-- [EntityFiles](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityFiles.php)
-- [EntityGeoLocation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityGeoLocation.php)
-- [EntityMetaLists](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityMetaLists.php)
-- [EntityMetadata](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityMetadata.php)
-- [EntityNested](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityNested.php)
-- [EntityOpportunities](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityOpportunities.php)
-- [EntityOriginSubsite](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityOriginSubsite.php)
-- [EntityOwnerAgent](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityOwnerAgent.php)
-- [EntityPermissionCache](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityPermissionCache.php)
-- [EntityRevision](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityRevision.php)
-- [EntitySealRelation](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntitySealRelation.php)
-- [EntitySoftDelete](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntitySoftDelete.php)
-- [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php)
-- [EntityTypes](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/lib/MapasCulturais/Traits/EntityTypes.php)
+- [EntityAgentRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityAgentRelation.php)
+- [EntityArchive](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityArchive.php)
+- [EntityAvatar](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityAvatar.php)
+- [EntityDraft](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityDraft.php)
+- [EntityFiles](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityFiles.php)
+- [EntityGeoLocation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityGeoLocation.php)
+- [EntityMetaLists](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityMetaLists.php)
+- [EntityMetadata](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityMetadata.php)
+- [EntityNested](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityNested.php)
+- [EntityOpportunities](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOpportunities.php)
+- [EntityOriginSubsite](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOriginSubsite.php)
+- [EntityOwnerAgent](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOwnerAgent.php)
+- [EntityPermissionCache](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityPermissionCache.php)
+- [EntityRevision](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityRevision.php)
+- [EntitySealRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntitySealRelation.php)
+- [EntitySoftDelete](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntitySoftDelete.php)
+- [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php)
+- [EntityTypes](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTypes.php)
 
 # Encontro 3: Controladores
 em construção
