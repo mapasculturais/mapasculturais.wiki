@@ -1,16 +1,16 @@
 1. [encontro 1: introdução](#encontro-1-introdução)
-   1. Tecnologias envolvidas
+   1. [Tecnologias envolvidas](#tecnologias-envolvidas)
    2. [Entidades principais e secundárias e diagrama de relacionamento de entidade](#entidades-principais-e-secundárias-e-diagrama-de-relacionamento-de-entidade)
    3. [Subindo ambiente de desenvolvimento](#subindo-ambiente-de-desenvolvimento)
    4. [Script `shell.sh` e breakpoint com `eval(\psy\sh())`](#script-shellsh-e-breakpoint-com-evalpsysh)
    5. [Ciclo de vida da aplicação](#ciclo-de-vida-da-aplicação)
    6. [Visão geral dos hooks](#visão-geral-dos-hooks)
-   7. [MagicGetter e MagicSetter]
+   7. [MagicGetter e MagicSetter](#magicgetter-e-magicsetter)
 2. [encontro 2: entidades](#encontro-2-entidades)
    1. [trabalhando com entidades (CRUD e os repositórios)](#trabalhando-com-entidades-crud-e-os-repositórios)
    2. [permissões no nível do modelo e diagrama de permissões](#permissões-no-nível-do-modelo-e-diagrama-de-permissões)
    3. [metadados, taxonomias e termos, arquivos](#metadados-taxonomias-e-termos-arquivos)
-   4. traits de entidades
+   4. [traits de entidades](#traits-de-entidades)
 3. [encontro 3: controladores](#encontro-3-controladores)
    1. criando uma rota (GET, POST, PUT, PATCH, DELETE, ALL)
    2. retornando JSON, erro ou renderizando visão
