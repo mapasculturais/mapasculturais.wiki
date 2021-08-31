@@ -7,15 +7,17 @@
    6. [Visão geral dos hooks](#visão-geral-dos-hooks)
    7. [MagicGetter e MagicSetter](#magicgetter-e-magicsetter)
 2. [encontro 2: entidades](#encontro-2-entidades)
-   1. [trabalhando com entidades (CRUD e os repositórios)](#trabalhando-com-entidades-crud-e-os-repositórios)
-   2. [permissões no nível do modelo e diagrama de permissões](#permissões-no-nível-do-modelo-e-diagrama-de-permissões)
-   3. [metadados, taxonomias e termos, arquivos](#metadados-taxonomias-e-termos-arquivos)
-   4. [traits de entidades](#traits-de-entidades)
+   1. [Trabalhando com entidades (CRUD e os repositórios)](#trabalhando-com-entidades-crud-e-os-repositórios)
+   2. [Permissões no nível do modelo e diagrama de permissões](#permissões-no-nível-do-modelo-e-diagrama-de-permissões)
+   3. [Metadados, taxonomias e termos, arquivos](#metadados-taxonomias-e-termos-arquivos)
+   4. [Traits de entidades](#traits-de-entidades)
 3. [encontro 3: controladores](#encontro-3-controladores)
-   1. criando uma rota (GET, POST, PUT, PATCH, DELETE, ALL)
-   2. retornando JSON, erro ou renderizando visão
-   3. EntityController
-   4. traits de controladores
+   1. [Registrando um controlador](#registrando-um-controlador)
+   2. [Criando uma rota (GET, POST, PUT, PATCH, DELETE, ALL)](#criando-uma-rota-get-post-put-patch-delete-all)
+   3. [Retornando JSON, erro ou renderizando visão](#retornando-json-erro-ou-renderizando-visão)
+   4. [EntityController](#entitycontroller)
+   5. [Requerendo autenticação e checagem de permissão](#requerendo-autenticação-e-checagem-de-permissão)
+   6. [Traits de controladores](#traits-de-controladores)
 4. [encontro 4: temas](#encontro-4-temas)
    1. localização
    2. em construção...
@@ -424,31 +426,276 @@ $agent->save();
 A operação do exemplo acima adicionará uma entrada na tabela `term` para o termo *mapas* da taxonomia `tag` (somente se ainda não houver o termo) e outra entrada na tabela `term_relation` relacionando entre o termo criado ao agente
 
 ### Arquivos
-@todo
+A funcionalidade de anexar arquivos às entidades é implementada pela entidade secundária [File](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/File.php) e pelos traits [EntityFiles](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityFiles.php), que implementa a parte do modelo, e [ControllerUploads](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerUploads.php) que automatiza os uploads dos arquivos.
+
+Cada entidade que utiliza o trait EntityFiles tem uma entidade auxiliar, por exemplo a entidade `Agent` tem a entidade auxiliar `AgentFile` que tem a propriedade `owner` do tipo `Agent`. Além disso a entidade principal recebe do trait alguns métodos gets que auxiliam a obtenção dos arquivos anexos. O principal deles é o `getFiles`, acessível pelo magic getter por `->files`.
+
+```PHP
+>>> $agent->files
+   [
+      "avatar" => MapasCulturais\Entities\AgentFile {#9645
+         +__isInitialized__: true,
+         …2
+      },
+      "downloads" => [
+         MapasCulturais\Entities\AgentFile {#9654},
+         MapasCulturais\Entities\AgentFile {#9656},
+      ]
+   ]
+
+```
 ## Traits de entidades
 Os seguintes traits estão disponíveis e são utilizados nas diversas entidades:
-- [EntityAgentRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityAgentRelation.php)
-- [EntityArchive](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityArchive.php)
-- [EntityAvatar](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityAvatar.php)
-- [EntityDraft](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityDraft.php)
-- [EntityFiles](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityFiles.php)
-- [EntityGeoLocation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityGeoLocation.php)
-- [EntityMetaLists](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityMetaLists.php)
-- [EntityMetadata](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityMetadata.php)
-- [EntityNested](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityNested.php)
-- [EntityOpportunities](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOpportunities.php)
-- [EntityOriginSubsite](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOriginSubsite.php)
-- [EntityOwnerAgent](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOwnerAgent.php)
-- [EntityPermissionCache](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityPermissionCache.php)
-- [EntityRevision](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityRevision.php)
-- [EntitySealRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntitySealRelation.php)
-- [EntitySoftDelete](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntitySoftDelete.php)
-- [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php)
-- [EntityTypes](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTypes.php)
+- [EntityAgentRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityAgentRelation.php) - Implementa a funcionalidade relacionar agentes à entidade. É utilizado por todas as entidades onde é preciso definir administradores para conceder permissão de controle sobre a entidade.
+- [EntityArchive](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityArchive.php) - Implementa a funcionalidade de arquivar e desarquivar uma entidade (`Entity::STATUS_ARCHIVE = -2`). É utilizado nas entidades principais.
+- [EntityAvatar](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityAvatar.php) - Implementa um getter para o grupo de arquivos `avatar`. É utilizado pelas entidades que têm a funcionalidade de avatar.
+- [EntityDraft](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityDraft.php) - Implementa a funcionalidade de entidades em rascunho. É utilizado pelas entidades principais.
+- [EntityFiles](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityFiles.php) - Implementa a funcionalidade de arquivos anexos às entidades.
+- [EntityGeoLocation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityGeoLocation.php) - Iplementa a funcionalidade de geolocalização. É utilizado nas entidades `Agent` e `Space`.
+- [EntityMetaLists](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityMetaLists.php) - Implementa a funcionalidade de listas (links e vídeos).
+- [EntityMetadata](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityMetadata.php) - Implementa os metadados para os agentes. É utilizado pelas entidades que possuem a entidade segundária auxiliar para salvamento de metadados.
+- [EntityNested](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityNested.php) - Implementa a funcionalidade de entidades hierárquicas. É utilizado pelas entidades com a propriedade `parent`, ou seja, `Agent`, `Space`, `Project` e `Opportunity`).
+- [EntityOpportunities](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOpportunities.php) - Implementa um getter para retornar as oportunidades vinculadas à entidade. Utilizado nas entidades `Agent`, `Space`, `Project` e `Event`. 
+- [EntityOriginSubsite](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOriginSubsite.php) - Implementa nas entidades métodos relacionados ao SaaS. É utilizado nas entidades que têm a propriedade `subsite`, mapeamento para a coluna `subsite_id`.
+- [EntityOwnerAgent](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityOwnerAgent.php) - Implementa a funcionalidade de agente proprietário da entidade. É utilizado pelas entidades que têm um agente `owner` (Assinado por, no rodapé da página).
+- [EntityPermissionCache](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityPermissionCache.php) - Implementa a funcionalidade de cache de permissão para a entidade. Como esse cache só é utilizado pela API de busca do Mapas Culturais, este trait é utilizado pelas entidades que disponibilizam a API ou que são utilizadas nas queries da api: `Agent`, `EvaluationMethodConfiguration`, `Event`, `Notification`, `Opportunity`, `Project`, `Registration`, `Request`, `Seal` e `Space`.
+- [EntityRevision](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityRevision.php) - Implementa a funcionalidade de revisões para as entidades. É utilizada nas entidades `Agent`, `Space`, `Registration` e `RegistrationEvaluation`.
+- [EntitySealRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntitySealRelation.php) - Implementa a funcionalidade da aplicação de selos às entidades. Utilizado em `Agent`, `Event`, `Opportunity`, `Project` e `Space`.
+- [EntitySoftDelete](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntitySoftDelete.php) - Implementa o soft delete (lixeira) para as entidades. Utilizado em `Agent`, `Event`, `Opportunity`, `Project`, `Seal`, `Space`, `Subsite` e `UserApp`.
+- [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php) - Implementa a funcionalidade de aplicar termos de taxonomias (tags, linguagem, área de atuação) nas entidades. Utilizado nas entidades `Agent`, `Event`, `Opportunity`, `Project` e `Space`.
+- [EntityTypes](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTypes.php) - Implementa o campo `type` nas entidades. Utilizado em `Agent`, `EvaluationMethodConfiguration`, `Event`, `Opportunity`, `Project` e `Space`. 
 
 # Encontro 3: Controladores
-em construção
+Os controladores são instâncias de classes que estendem a classe abstrata [MapasCulturais\Controler](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Controller.php) e precisam ser registrados na aplicação.
 
+```PHP
+class Teste extends \MapasCulturais\Controller {
+   function GET_index() {
+      echo 'teste';
+   }
+}
+```
+## Registrando um controlador
+Para registrar um controlador deve-se utilizar o método `App::registerController`, dando um id e a classe do controlador. Este registro deve ser feito no método `register` dos temas, plugins ou módulos.
+
+Abaixo exemplo de registro do controller de classe `Teste` com o id `teste`:
+```PHP
+   function register() {
+      $app = App::i();
+
+      $app->registerController('teste', Controllers\Teste::class);
+   }
+```
+
+Tendo registrado o controller, é possível acessar a rota padrão (GET_index) pelo id registrado: `http://localhost/teste/`
+
+## Criando uma rota (GET, POST, PUT, PATCH, DELETE, ALL)
+Para criar uma rota basta criar um método utilizando o tipo de requisição (`GET_`, `POST_`, `PUT_`, `PATCH_`, `DELETE_`) como prefixo. Para aceitar qualquer tipo de requisição deve-se utilizar o prefixo `ALL_`.
+
+```PHP
+class Teste extends \MapasCulturais\Controller {
+   // POST http://localhost/teste/
+   function POST_index() { }
+
+   // GET http://localhost/teste/meuTeste/
+   function GET_meuTeste() { }
+
+   // PUT http://localhost/teste/meuTeste/
+   function PUT_meuTest() { }
+
+   // GET|POST|PUT|PATCH|DELETE http://localhost/teste/outroTeste/
+   function ALL_outroTeste() { }
+
+```
+## Retornando JSON, erro ou renderizando visão
+### Retornando JSON
+A classe abstrata [MapasCulturais\Controler](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Controller.php) contém o seguinte método utilizado para retornar JSONs, e este pode ser utilizado em qualquer dos controllers.
+
+```PHP
+    public function json($data, $status = 200){
+        $app = App::i();
+        $app->contentType('application/json');
+        $app->halt($status, json_encode($data));
+    }
+```
+então para retornar um json basta invocar este método passando como primeiro parâmetro os dados a serem codificados como json e no segundo parâmetro opcional o código http de retorno da requisição.
+
+```PHP
+
+   /* GET http://localhost/teste/objeto/ 
+    * retorna status 200
+    * {
+         "id": 13,
+         "name": "Nome"
+      }
+    */
+    function GET_objeto() {
+      $objeto = (object) [
+         'id' => 13,
+         'name' => 'Nome'
+      ];
+      $this->json($ids);
+    }
+```
+
+### Retornando erro
+- **404** - Para retornar um erro 404 deve-se utilizar o métdodo `App::pass`.
+
+```PHP
+   function GET_objetoInexistente() {
+      $app = App::i();
+      $app->pass();
+   }
+```
+- **json de erro** - Para retornar um erro em formato json, utiliza-se o método `errorJson` do controller, informando os dados a serem codificados e o código http de retorno da requisição, como no exemplo a seguir:
+
+```PHP
+
+   /* GET http://localhost/teste/erroDeValidacao/ 
+    * retorna status 400
+    * {
+         "name": ["o campo "nome" é obrigatório"],
+         "shortDescription":["o campo "descrição curta" é obrigatório"]
+      }
+    */
+   function GET_erroDeValidacao () {
+      $errors = [
+         'name' => ['o campo "nome" é obrigatório'],
+         'shortDescription' => ['o campo "descrição curta" é obrigatório']
+      ];
+
+      $this->errorJson($errors, 400);
+   }
+```
+
+- **erro customizado** - Para retornar um erro customizado utiliza-se o método `halt` da aplicação:
+```PHP
+   function GET_permissaoNegada() {
+      $app = App::i();
+      $app->halt(403, "Permissão Negada!");
+   }
+```
+  
+### Renderizando uma visão
+As visões são arquivos de template que ficam dentro da pasta `views/{$controller_slug}` do tema, módulo ou plugin, onde $controller_slug, por padrão é o id do controller. 
+
+Para renderizar uma visão utiliza-se o método `render` do controlador, que deve receber como primeiro parâmetro obrigatório o nome do arquivo de template e como segundo parâmetro opcional um array com as variáveis a serem enviadas à visão, como no exemplo a seguir:
+
+```PHP
+function GET_lista () {
+   $items = [
+      'Primeiro item da lista',
+      'Segundo item da lista',
+      'Terceiro item da lista'
+   ];
+   $this->render('lista',['items' = $items]);
+}
+```
+arquivo de visão `views/lista.php`
+```PHP
+<?php foreach($items as $item): ?>
+   <?= $item ?>
+<?php endforeach; ?>
+```
+## EntityController
+
+### Endpoints
+O [EntityController](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/EntityController.php) é uma classe abstrata que implementa uma série de métodos e endpoints para manipular as entidades:
+- `POST_index` - endpoint para criação de entidades
+- `PUT_single` - endpoint para *substituição* da entidade (na prática acontece um update na entidade)
+- `PATCH_single` - endpoint para atualização da entidade
+- `DELETE_single` - deleta a entidade
+- `POST_validateProperties` - valida os campos enviados, sem considerar os campos não enviados
+- `POST_validateEntity` - valida a entidade completa, considerando inclusive os campos não enviados
+- `GET_propertiesMetadata` - retorna json com os metadados (descrição) dos campos da entidade
+- `GET_single` - renderiza a *single* (página de visualização) da entidade
+- `GET_edit` - renderiza a página de edição das entidades
+
+### Requested Entity
+Se a url contiver após o nome da rota um parâmetro id, como nos exemplos abaixo, é possível pedir para o controlador a entidade requisitada:
+
+- http://localhost/agent/dumpEntity/33
+- http://localhost/agent/dumpEntity/id:33
+```PHP
+class Agent extends EntityController {
+   function GET_dumpEntity() {
+      $entity = $this->requestedEntity; // ou $this->getRequestedEntity()
+
+      if (!$entity) { // se não encontrou a entidade, 404
+         App::i()->pass();
+      }
+
+      echo $entity->id; // imprime o id 33
+   }
+}
+```
+## Requerendo autenticação e checagem de permissão
+A grande maioria das rotas da aplicação requerem que o usuário esteja autenticado e em muitas há uma checagem de permissão do usuário. As exceções costumam ser as páginas onde há somente a leitura de informações públicas.
+
+### Requerendo autenticação.
+Para requerer autenticação basta chamar o método `requireAuthentication` do controlador, normalmente na primeira linha do método, como no exemplo a seguir:
+
+```PHP
+   function GET_dumpEntity() {
+      $this->requireAuthentication();
+   }
+```
+Este método fará um redirect do usuário não autenticado para a página de login, retornando após a autenticação para a rota original. Caso o usuário já esteja autenticado o método não fará ação alguma.
+
+### Checando a permissão em uma entidade
+É comum que mesmo o usuário estando autenticado, ete não tenha permissão para realizar uma operação em uma entidade, por exemplo um usuário não pode deletar um agente de outro usuário. Como o sistema de permissões é implementado no nível do modelo, basta chamar o método `checkPermission` da entidade, informando a permissão a ser verificada. 
+
+Abaixo a implementação completa do endpoint `dumpEntity` com requerimento de autenticação e com checagem de permissão:
+
+```PHP
+class Agent extends EntityController {
+   function GET_dumpEntity() {
+      $this->requireAutentication();
+
+      $entity = $this->requestedEntity; // ou $this->getRequestedEntity()
+
+      if (!$entity) { // se não encontrou a entidade, 404
+         App::i()->pass();
+      }
+
+      $entity->checkPermission('viewPrivateData');
+
+      echo $entity->id; // imprime o id 33
+   }
+}
+```
+
+Neste exemplo, se o usuário não tiver permissão para ver os dados privado da entidade (método `canUserViewPrivateData` definido no trait EntityMetadata) será retornado um erro 403 para o usuário.
+## Traits de controladores
+- [ControllerAPI](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerAPI.php) - implementa os endpoints da API de busca do MapasCulturais (endpoints `/api/{entity}/find`, `/api/{entity}/findOne` e `/api/{entity}/describe`).
+- [ControllerAPINested](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerAPINested.php) - Implementa o endpoint `/api/{entity}/getChildrenIds`. Utilizado pelos controladores de entidades que utilizam o trait `EntityNested`.
+- [ControllerAgentRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerAgentRelation.php) - Implementa os endpoints para manipulação dos agentes relacionados. Utilizado pelos controladores de entidades que utilizam o trait `EntityAgentRelation`.
+- [ControllerArchive](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerArchive.php) - Implementa os endpoints para arquivar e desarquivar entidades. Utilizado pelos controladores de entidades que utilizam o trait `EntityArchive`.
+- [ControllerChangeOwner](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerChangeOwner.php) - Implementa os endpoints para mudança de propriedade (ownerAgent) das entidades. Utilizado pelos controladores de entidades que utilizam o trait `EntityOwnerAgent`.
+- [ControllerDraft](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerDraft.php) - Implementa os endpoints para a funcionalidade entidades em rascunho. Utilizado pelos controladores de entidades que utilizam o trait `EntityDraft`.
+- [ControllerMetaLists](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerMetaLists.php) - Implementa os endpoints para manipulação dos MetaLists. Utilizado pelos controladores de entidades que utilizam o trait `EntityMetalist`.
+- [ControllerOpportunities](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerOpportunities.php) - Implementa o endpoint para criação de oportunidade. Utilizado pelos controladores de entidades que utilizam o trait `EntityOpportunities`.
+- [ControllerSealRelation](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerSealRelation.php) - Implementa os endpoints para manipulação dos selos relacionados às entidades. Utilizado pelos controladores de entidades que utilizam o trait `EntitySeals`.
+- [ControllerSoftDelete](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerSoftDelete.php) - Implementa os endpoints para a funcionalidade de lixeira das entidades. Utilizado pelos controladores de entidades que utilizam o trait `EntitySoftDelete`.
+- [ControllerTypes](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerTypes.php) - Implementa os endpoints `/api/{entity}/getTypes` e `/api/{entity}/getTypeGroups`. Utilizado pelos controladores de entidades que utilizam o trait `EntityTypes`.
+- [ControllerUploads](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/ControllerUploads.php) - Implementa o upload de arquivos. Utilizado pelos controladores de entidades que utilizam o trait `EntityFiles`.
+### ControllerUploads
+Para utilizar o trait `ControllerUploads` é necessário registrar os grupos de arquivos utilizando o método `App::registerFileGroup`. O Mapas Culturais registra, por padrão, quatro grupos para as entidades principais: `downloads`, `header`, `avatar` e `gallery`.
+
+```PHP
+$this->registerFileGroup('agent', new Definitions\FileGroup(
+      'foto-do-documento', // nome do grupo
+      ['^image/(jpeg|png)$'], // validação do mime type
+      'O arquivo enviado não é uma imagem válida.', // mensagem de erro quando a validação não passa
+      true // se é um grupo de um único arquivo
+   )
+);
+```
+
+Tendo registrado o grupo, pode-se fazer upload do arquivo utilizando um campo file com o nome registrado:
+```HTML
+<input type="file" name="foto-do-documento" >
+```
 # Encontro 4: Temas
 em construção
 
