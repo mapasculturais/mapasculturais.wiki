@@ -746,18 +746,78 @@ $this->part('parte', ['titulo' => 'Título']);
 ```
 
 ## Funções de template
-Há algumas funções auxiliares para a criação de um layout:
-- `printDocumentMeta` 
-- `printStyles`
-- `printScripts`
-- `getTitle`
-- `bodyBegin`
-- `bodyEnd`
-- `bodyProperties`
-- `head`
-- `isEditable`
-- `printScripts`
-- `printScripts`
+Há algumas funções auxiliares para a utilização nos arquivos de layout, visão e template parts.
+### `printDocumentMeta`
+imprime as tags `<meta >` configuradas na propriedade `$documentMeta` do tema, como no exemplo a seguir:
+```PHP
+   // $this é a instância do tema ativo
+   $this->documentMeta[] = [
+      'name' => 'viewport', 
+      'content' => 'width=device-width, initial-scale=1, maximum-scale=1.0'
+   ];
+   $this->documentMeta[] = [
+      "property" => 'og:title', 
+      'content' => 'Mapa da Cultura'
+   ];
+   $this->documentMeta[] = [
+      "property" => 'og:description', 
+      'content' => 'Plataforma livre, gratuita e colaborativa de mapeamento'
+   ];
+
+   $this->printDocumentMeta();
+```
+a trecho acima resultará no HTML abaixo:
+```HTML
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0">
+<meta property="og:title" content="Mapa da Cultura">
+<meta property="og:description" content="Plataforma livre, gratuita e colaborativa de mapeamento">
+```
+### `getTitle`
+Gera um título para a rota atual, de acordo com a seguinte regra:
+
+1. Se for uma rota de entidade (single ou edição de agentes, espaços, projeto etc), o título retornado será **"{$entity->name} - {siteName}"**, por exemplo **"Fulano de Tal - Mapa da Cultura"**;
+2. Se a rota for a home do mapas (controller `site`, action `index`), o título retornado será **"{siteName}"**, por exemplo **"Mapa da Cultura"**;
+3. Se a rota dor a home do painel, o título retornado será **"Painel"**;
+4. Nome configurado na aplicação em [$app->config['routes']['readbleNames']](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/conf/conf-base.d/routes.php)
+### `bodyProperties`
+Imprime as propriedades da tag `<body >`, baseado no que foi configurado nas propriedades `$bodyProperties` e `$bodyClasses`, como no exemplo a seguir:
+
+```PHP
+   // $this é a instância do tema ativo
+   $this->bodyProperties['ng-app'] = "entity.app";
+   $this->bodyProperties['ng-controller'] = "EntityController";
+
+   $this->bodyClasses[] = 'agent';
+   $this->bodyClasses[] = 'single';
+   ?>
+   <body <?php $this->bodyProperties() ?> >
+```
+a trecho acima resultará no HTML abaixo:
+```HTML
+<body ng-app="entity.app" ng-controller="EntityController" class="agent single">
+```
+### `head`
+@todo
+### `bodyBegin`
+esta função deve ser invocada logo após a abertura da tag `<body>` e a única coisa que faz é aplicar o hook `mapasculturais.body:before`.
+```PHP
+<body <?php $this->bodyProperties() ?> >
+    <?php $this->bodyBegin() ?>
+```
+
+### `bodyEnd`
+esta função deve ser invocada antes do fechamento da tag `<body>` e a única coisa que faz é aplicar o hook `mapasculturais.body:after`.
+```PHP
+    <?php $this->bodyAfter() ?>
+</body>
+```
+
+### `isEditable`
+@todo
+### `printScripts`
+@todo
+### `printScripts`
+@todo
 
 ### Modais de criação de entidade (BaseV1)
 As modais de criação de entidade implementadas na versão v5.0.0 do Mapas Culturais são renderizados utilizando a função `BaseV1\Theme::renderModalFor`, que renderiza o botão que abre a modal.
