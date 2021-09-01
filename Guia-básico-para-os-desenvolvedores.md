@@ -747,6 +747,15 @@ $this->part('parte', ['titulo' => 'Título']);
 
 ## Funções de template
 Há algumas funções auxiliares para a utilização nos arquivos de layout, visão e template parts.
+- [printDocumentMeta](#printDocumentMeta)
+- [getTitle](#getTitle)
+- [bodyProperties](#bodyProperties)
+- [head](#head)
+- [bodyBegin](#bodyBegin)
+- [bodyEnd](#bodyEnd)
+- [isEditable](#isEditable)
+- [printScripts](#printScripts)
+- [printStyles](#printStyles)
 ### `printDocumentMeta`
 imprime as tags `<meta >` configuradas na propriedade `$documentMeta` do tema, como no exemplo a seguir:
 ```PHP
@@ -797,7 +806,11 @@ a trecho acima resultará no HTML abaixo:
 <body ng-app="entity.app" ng-controller="EntityController" class="agent single">
 ```
 ### `head`
-@todo
+Aplica o hook `mapasculturais.head` e invoca o método [printDocumentMeta](#printdocumentmeta). Deve ser utilizado no final da tag `<head>`.
+```PHP
+   <?php $this->head() ?>
+</head>
+```
 ### `bodyBegin`
 esta função deve ser invocada logo após a abertura da tag `<body>` e a única coisa que faz é aplicar o hook `mapasculturais.body:before`.
 ```PHP
@@ -813,10 +826,26 @@ esta função deve ser invocada antes do fechamento da tag `<body>` e a única c
 ```
 
 ### `isEditable`
-@todo
+Indica se a aplicação está numa página onde os campos devem ser editáveis (create ou edit).
+
+```PHP
+<?php if ($this->isEditable()): ?>
+   <button>save</button>
+<?php endif; >
+```
+
 ### `printScripts`
-@todo
-### `printScripts`
+Imprime a(s) tag(s) `<script >` dos scripts enfileirados do grupo informado.
+```PHP
+$this->enqueueScript('meu-grupo', 'events-js', 'js/meu-script.js');
+
+$this->printScritps('meu-grupo');
+``` 
+o trecho acima resultará no HTML abaixo:
+```HTML
+<script type="text/javascript" src="http://localhost/assets/js/meu-script-1629894851.js"></script>
+```
+### `printStyles`
 @todo
 
 ### Modais de criação de entidade (BaseV1)
