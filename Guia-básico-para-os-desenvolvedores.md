@@ -18,10 +18,10 @@
    4. [EntityController](#entitycontroller)
    5. [Requerendo autenticação e checagem de permissão](#requerendo-autenticação-e-checagem-de-permissão)
    6. [Traits de controladores](#traits-de-controladores)
-4. [encontro 4: temas](#encontro-4-temas)
-   1. localização
-   2. em construção...
-5. [encontro 5: plugins](#encontro-5-plugins)
+4. [encontro 4: Backend dos temas](#encontro-4-backend-dos-temas)
+5. [encontro 5: Frontend dos temas](#encontro-5-frontend-dos-temas)
+   
+6. [encontro 6: plugins](#encontro-6-plugins)
    1. adicionando controller angular
    2. em construção...
 
@@ -534,7 +534,7 @@ então para retornar um json basta invocar este método passando como primeiro p
          'id' => 13,
          'name' => 'Nome'
       ];
-      $this->json($ids);
+      $this->json($objeto);
     }
 ```
 
@@ -554,8 +554,11 @@ então para retornar um json basta invocar este método passando como primeiro p
    /* GET http://localhost/teste/erroDeValidacao/ 
     * retorna status 400
     * {
-         "name": ["o campo "nome" é obrigatório"],
-         "shortDescription":["o campo "descrição curta" é obrigatório"]
+        "error": true,
+        "data": {
+          "name": ["o campo "nome" é obrigatório"],
+          "shortDescription":["o campo "descrição curta" é obrigatório"]
+        }
       }
     */
    function GET_erroDeValidacao () {
@@ -696,8 +699,115 @@ Tendo registrado o grupo, pode-se fazer upload do arquivo utilizando um campo fi
 ```HTML
 <input type="file" name="foto-do-documento" >
 ```
-# Encontro 4: Temas
-em construção
+# Encontro 4: Backend dos temas 
+O objetivo deste encontro é fazer um overview da estrutura dos temas do Mapas Culturais no nível do PHP.
+## Layouts, Visões e Template parts
+Quando o controlador chama a renderização de uma visão, o HTML resultante é enviado para o arquivo de layout.
+### Layouts
+Os layouts são arquivos de template PHP e implementam a *moldura* das páginas. São os arquivos `.php` que ficam diretamente na pasta `layouts`. Normalmente implementam (ou incluem) pelo menos um *header* e um *footer* e recebem numa variável `$TEMPLATE_CONTENT` o html da visão já renderizado.
 
-# Encontro 5: Plugins
-em construção
+- `layouts/default.php` - é o layout padrão utilizado pelo tema quando não é informado outro no controller ou template. A implementação do *BaseV1* é a seguinte:
+```PHP
+<?php
+$this->part('header', $render_data);
+echo $TEMPLATE_CONTENT;
+$this->part('footer', $render_data);
+```
+
+- `layouts/panel.php` - é o layout utilizado pelas páginas do painel. A implementação do *BaseV1* é a seguinte:
+```PHP
+<?php
+$this->part('header', $render_data);
+$this->part('panel-nav', $render_data);
+echo $TEMPLATE_CONTENT;
+$this->part('panel-settings-nav', $render_data);
+
+$this->part('footer', $render_data);
+```
+
+### Visões
+As visões são arquivos de template PHP relacionados aos controladores e ficam na pasta `views/{controller_slug}`. Cada controlador tem seu conjunto de arquivos de visão. São renderizados pelo controlador quando invocado o método `Controller::render` e podem receber variáveis vindas do controlador.
+
+O exemplo abaixo renderiza o arquivo `views/controlador/visao.php`, que recebe uma variável `$variavel` com valor `"valor"`:
+```PHP
+class Controlador extends \MapasCulturais\Controler {
+   function GET_acao() {
+      $this->render('exemplo', ['variavel' => 'valor']);
+   }
+}
+```
+
+### Template parts
+Os template parts, como o nome diz, são partes de template que podem ser incluídas pelos arquivos de *layout*, de *visão* ou mesmo por outros *template parts*. Ficam na pasta `layouts/parts` e são compartilhados por todas as visões e controladores. São renderizados pela visão quando invocado o método `Theme::part` e podem receber variáveis.
+
+No exemplo abaixo uma visão inclui o template `layouts/parts/parte.php`, que recebe a variável `$titulo`.
+```PHP
+$this->part('parte', ['titulo' => 'Título']);
+```
+
+## Funções de template
+Há algumas funções auxiliares para a criação de um layout:
+- `printDocumentMeta` 
+- `printStyles`
+- `printScripts`
+- `getTitle`
+- `bodyBegin`
+- `bodyEnd`
+- `bodyProperties`
+- `head`
+- `isEditable`
+- `printScripts`
+- `printScripts`
+
+### Modais de criação de entidade (BaseV1)
+As modais de criação de entidade implementadas na versão v5.0.0 do Mapas Culturais são renderizados utilizando a função `BaseV1\Theme::renderModalFor`, que renderiza o botão que abre a modal.
+
+```PHP
+<div class="btn btn-default add"> 
+   <?php $this->renderModalFor('agent', false, 'Novo agente'); ?> 
+</div>
+```
+## Resolução de nome de arquivo
+Os arquivos de layout, visão, template parts e assets podem estar nas pastas do tema pai (BaseV1), do tema filho implementado, de um módulo ou de um plugin. Os temas, plugins e módulos incluem/registram seu caminho no tema ativo chamadno a função `addPath` que cria um pilha de caminhos, dessa maneira quando um tema precisa utilizar um arquivo ele chama a função `resolveFilename` que passa pela pilha de caminhos procurando o arquivo. É importante observar que é uma pilha e não uma fila, ou seja o último caminho que foi incluído será o primeiro a ser pesquisado.
+
+- `addPath` - adiciona um caminho à pilha de caminhos de resolução de nome de arquivos.
+- `resolveFilename` - busca o arquivo na pilha de caminhos
+
+Por exemlo, vamos supor que o tema precise incluir o arquivo `layouts/parts/teste.php`. Este será procurado primeiro nos plugins ativos, depois nos módulos, depois no tema filho e por último no tema pai. 
+
+## Assets
+### Enfileiramento de scripts e estilos
+Para incluir os estilos e scripts necessários para a visão deve-se utilizar os métodos `Theme::enqueueScript` e `Theme::enqueueStyle`. Deve-se informar as dependências do script/estilo, assim o asset manager saberá ordenar os mesmos. Também deve-se informar o grupo ao qual pertence o script/estilo, sendo que o BaseV1 utliza o grupo `app` para os scripts e estilos desenvolvidos para a aplicação, e o grupo `vendor` para as blibliotecas incluídas. 
+
+### AssetManager
+O [AssetManager](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/AssetManager.php) gerencia a publicação de assets dos temas, plugins ou módulos, se encarregando de minificar os JS e CSS quando assim configurado ou quando configurado para modo de desenvolvimento ele faz uma cópia do arquivo para a pasta `/assets`, sem processá-lo. Quando configurado para fazer merge dos scripts/estilos, será criado um arquivo para cada grupo de enfileiramento, contendo o código de todos os estilos/scripts enfileirados.
+
+### funções includeAssets (BaseV1)
+- includeVendorAssets
+- includeCommonAssets
+- includeIbgeJS
+- includeChatAssets
+- includeEditableEntityAssets
+- includeSearchAssets
+- includeMapAssets
+- includeAngularEntityAssets
+## jsObject
+### funções addToJs (BaseV1)
+- addEntityToJs
+- addOccurrenceFrequenciesToJs
+- addEntityTypesToJs
+- addTaxonoyTermsToJs
+- addRelatedAgentsToJs
+- addRelatedAdminAgentsToJs
+- addSubsiteAdminsToJs
+- _populateJsObject
+  
+## Localização
+- localizeScript
+- classe `MapasCulturais\i`
+
+## Herança - estendendo um tema
+# Encontro 5: Frontend dos temas 
+em construção.
+# Encontro 6: Plugins
+em construção.
