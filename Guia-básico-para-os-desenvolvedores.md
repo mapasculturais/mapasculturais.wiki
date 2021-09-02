@@ -24,6 +24,7 @@
    3. [Resolução de nome de arquivo](#resolução-de-nome-de-arquivo)
    4. [Assets](#assets)
    5. [jsObject](#jsobject)
+   6. [localização](#localização)
 5. [encontro 5: Frontend dos temas](#encontro-5-frontend-dos-temas)
    
 6. [encontro 6: plugins](#encontro-6-plugins)
