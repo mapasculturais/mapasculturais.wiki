@@ -19,6 +19,11 @@
    5. [Requerendo autenticação e checagem de permissão](#requerendo-autenticação-e-checagem-de-permissão)
    6. [Traits de controladores](#traits-de-controladores)
 4. [encontro 4: Backend dos temas](#encontro-4-backend-dos-temas)
+   1. [Layouts, Visões e Template parts](#layouts-visões-e-template-parts)
+   2. [Funções de template](#funções-de-template)
+   3. [Resolução de nome de arquivo](#resolução-de-nome-de-arquivo)
+   4. [Assets](#assets)
+   5. [jsObject](#jsobject)
 5. [encontro 5: Frontend dos temas](#encontro-5-frontend-dos-temas)
    
 6. [encontro 6: plugins](#encontro-6-plugins)
@@ -837,7 +842,7 @@ Indica se a aplicação está numa página onde os campos devem ser editáveis (
 ### `printScripts`
 Imprime a(s) tag(s) `<script >` dos scripts enfileirados do grupo informado.
 ```PHP
-$this->enqueueScript('meu-grupo', 'events-js', 'js/meu-script.js');
+$this->enqueueScript('meu-grupo', 'meu-script', 'js/meu-script.js');
 
 $this->printScritps('meu-grupo');
 ``` 
@@ -846,7 +851,15 @@ o trecho acima resultará no HTML abaixo:
 <script type="text/javascript" src="http://localhost/assets/js/meu-script-1629894851.js"></script>
 ```
 ### `printStyles`
-@todo
+Imprime a(s) tag(s) `<link rel="stylesheet" >` dos scripts enfileirados do grupo informado.
+```PHP
+$this->enqueueStyle('meu-grupo', 'meu-estilo', "css/meu-estilo.css");
+
+$this->printStyles('meu-grupo');
+``` 
+o trecho acima resultará no HTML abaixo:
+```HTML
+<link href="http://localhost/assets/css/meu-estilo-1629894851.css" media="all" rel="stylesheet" type="text/css">
 
 ### Modais de criação de entidade (BaseV1)
 As modais de criação de entidade implementadas na versão v5.0.0 do Mapas Culturais são renderizados utilizando a função `BaseV1\Theme::renderModalFor`, que renderiza o botão que abre a modal.
@@ -872,30 +885,81 @@ Para incluir os estilos e scripts necessários para a visão deve-se utilizar os
 O [AssetManager](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/AssetManager.php) gerencia a publicação de assets dos temas, plugins ou módulos, se encarregando de minificar os JS e CSS quando assim configurado ou quando configurado para modo de desenvolvimento ele faz uma cópia do arquivo para a pasta `/assets`, sem processá-lo. Quando configurado para fazer merge dos scripts/estilos, será criado um arquivo para cada grupo de enfileiramento, contendo o código de todos os estilos/scripts enfileirados.
 
 ### funções includeAssets (BaseV1)
-- includeVendorAssets
-- includeCommonAssets
-- includeIbgeJS
-- includeChatAssets
-- includeEditableEntityAssets
-- includeSearchAssets
-- includeMapAssets
-- includeAngularEntityAssets
-## jsObject
+As funções ***includeAssets*** são funções que enfileram e/ou publicam conjuntos de assets de determinadas funcionalidades ou contextos. Costumam ser chamadas via hook ou pelos arquivos de visão e partes de template.
+- `includeVendorAssets` - inclui os assets das bibliotecas utilizadas pelo frontend;
+- `includeCommonAssets` - inclui os assets utilizados por todas as páginas;
+- `includeIbgeJS` - enfilera javascript utilizado nos selects de estados/cidades brasileiras;
+- `includeChatAssets` - inclui os assets dos chat threads;
+- `includeEditableEntityAssets` - inclui os assets das páginas de edição das entidades;
+- `includeSearchAssets` - inclui os assets da página de busca;
+- `includeMapAssets` - inclui os assets necessários para;
+- `includeAngularEntityAssets` - inclui os assets necessários para os coponentes/módulos angular
+## jsObject 
+A propriedade `$jsObject`, do tipo [ArrayObject](https://www.php.net/manual/pt_BR/class.arrayobject.php) é a maneira que o tema do Mapas Culturais oferece para o desenvolvedor enviar dados do PHP para o Javascript. O que quer que seja colocado dentro deste objeto será codificado como JSON dentro do objeto MapasCulturais no Javascript.
+
+o código abaixo, executado em método do tema ou arquivos de visão, template ou layout:
+```PHP
+$this->jsObject['meuArray'] = [1,2,3,4];
+$this->jsObject['meuObjeto'] = [
+   'id' => 13,
+   'name' => 'Fulano de Tal'
+];
+```
+no Javascript chegará:
+```Javascript
+MapasCulturais.meuArray = [1,2,3,4];
+MapasCulturais.meuObjeto = {"id": 13, "name": "Fulano de Tal"};
+```
+
 ### funções addToJs (BaseV1)
-- addEntityToJs
-- addOccurrenceFrequenciesToJs
-- addEntityTypesToJs
-- addTaxonoyTermsToJs
-- addRelatedAgentsToJs
-- addRelatedAdminAgentsToJs
-- addSubsiteAdminsToJs
-- _populateJsObject
+As funções ***addToJs*** adicionam ao `jsObject` dados que os scripts precisam para funcionar.
+- `addEntityToJs` - cria a chave `entity` com a seguinte estrutura para a entidade passada como parâmetro:
+   ```json
+   {
+      id //id da entidade
+      ownerId // id do owner da entidade
+      ownerUserId // id do usuário proprietário pela entidade
+      definition // definição da entidade
+      userHasControl // se o usuário autenticado tem controle sobre a entidade
+      canUserChangeOwner // se o usuário autenticado pode mudar o proprietário da entidade
+      canUserCreateRelatedAgentsWithControl // se o usuário autenticado pode definir administradores da entidade
+      status // status da entidade
+      object // json_serialize da entidade
+   }
+   ```
+- `addEntityTypesToJs` - cria a chave `entityTypes` com a lista de tipos da entidade passada comom parâmetro;
+- `addOccurrenceFrequenciesToJs` - cria a chave `frequencies` com as opções de frequência para as ocorrências de evento;
+- `addTaxonoyTermsToJs` - adiciona uma lista com os termos da taxonomia informada dentro da chave `taxonomyTerms`;
+- `addRelatedAgentsToJs` - adiciona a lista de agentes relacionados à chave `agentRelations` dentro da chave `entity`;
+- `addRelatedAdminAgentsToJs` - adiciona a lista dos agentes relacionados com controle sobre a entidade à chave `agentAdminRelations` dentro da chave `entity`;
+- `addSubsiteAdminsToJs` - adiciona os administradores e super administradores às chaves `admins` e `superAdmins` dentro da chave `entity`.
   
 ## Localização
-- localizeScript
-- classe `MapasCulturais\i`
-
+Para localizar os textos dos templates utiliza-se as funções da classe [MapasCulturais\i](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/i.php):
+```PHP
+<?php use MapasCulturais\i; >
+<p><?php i::_e("Um texto que pode ser traduzido")?></p>
+<p><?php echo i::__("Outro texto que pode ser traduzido")?></p>
+```
+ Já para localizar strings utilizadas por componentes javascript lutiliza-se o método `localizeScript`, da maneira demonstrada abaixo:
+ ```PHP
+//$this é instância do tema ativo
+$this->localizeScript('minhaFuncionalidade', [
+                'correctErrors' => i::__('Corrija os erros indicados abaixo.'),
+                'unexpectedError' => \MapasCulturais\i::__('Erro inesperado.'),
+                'Erro'=> \MapasCulturais\i::__('Erro')
+]);
+ ```
+O trecho acima criará a seguinte estrutura no javascript e dessa maneira os scripts javascript podem utilizar os textos traduzidos:
+```Javascript
+MapasCulturais.gettext.minhaFuncionalidade = {
+   "correctErrors": "Corrija os erros indicados abaixo.",
+   "unexpectedError": "Erro inesperado.",
+   'Erro': "Erro"
+}
+```
 ## Herança - estendendo um tema
+@todo
 # Encontro 5: Frontend dos temas 
 em construção.
 # Encontro 6: Plugins
