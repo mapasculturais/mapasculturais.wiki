@@ -861,7 +861,7 @@ $this->printStyles('meu-grupo');
 o trecho acima resultará no HTML abaixo:
 ```HTML
 <link href="http://localhost/assets/css/meu-estilo-1629894851.css" media="all" rel="stylesheet" type="text/css">
-
+```
 ### Modais de criação de entidade (BaseV1)
 As modais de criação de entidade implementadas na versão v5.0.0 do Mapas Culturais são renderizados utilizando a função `BaseV1\Theme::renderModalFor`, que renderiza o botão que abre a modal.
 
