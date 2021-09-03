@@ -915,17 +915,17 @@ MapasCulturais.meuObjeto = {"id": 13, "name": "Fulano de Tal"};
 ### funções addToJs (BaseV1)
 As funções ***addToJs*** adicionam ao `jsObject` dados que os scripts precisam para funcionar.
 - `addEntityToJs` - cria a chave `entity` com a seguinte estrutura para a entidade passada como parâmetro:
-   ```json
+   ```Javascript
    {
-      id: 11, //id da entidade
-      ownerId: 11, // id do owner da entidade
-      ownerUserId:5, // id do usuário proprietário pela entidade
-      definition:{}, // definição da entidade
-      userHasControl: true, // se o usuário autenticado tem controle sobre a entidade
-      canUserChangeOwner: false, // se o usuário autenticado pode mudar o proprietário da entidade
-      canUserCreateRelatedAgentsWithControl: true, // se o usuário autenticado pode definir administradores da entidade
-      status: 0, // status da entidade
-      object: {} // json_serialize da entidade
+      "id: 11, //id da entidade
+      "ownerId": 11, // id do owner da entidade
+      "ownerUserId": 5, // id do usuário proprietário pela entidade
+      "definition": {}, // definição da entidade
+      "userHasControl": true, // se o usuário autenticado tem controle sobre a entidade
+      "canUserChangeOwner": false, // se o usuário autenticado pode mudar o proprietário da entidade
+      "canUserCreateRelatedAgentsWithControl": true, // se o usuário autenticado pode definir administradores da entidade
+      "status": 0, // status da entidade
+      "object": {} // json_serialize da entidade
    }
    ```
 - `addEntityTypesToJs` - cria a chave `entityTypes` com a lista de tipos da entidade passada comom parâmetro;
