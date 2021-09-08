@@ -26,6 +26,10 @@
    5. [jsObject](#jsobject)
    6. [localização](#localização)
 5. [encontro 5: Frontend dos temas](#encontro-5-frontend-dos-temas)
+   1. Sass
+   2. Javascript
+   3. XEditable
+   4. AngularJs
    
 6. [encontro 6: plugins](#encontro-6-plugins)
    1. adicionando controller angular
@@ -186,7 +190,7 @@ Uma vez no controlador, este poderá renderizar uma visão utilizando o método 
 Hooking (enganchar em inglês) é a forma que o Mapas Culturais oferece ao desenvolvedor para que ele possa alterar ou estender o comportamento padrão da aplicação, sem que para isso ele precise modificar seu código. Há hooks espalhados por toda a aplicação e estes estão divididos basicamente em 2 grandes grupos: os hooks de template (template hooks), que como o nome diz são definidos nos arquivos de template dos temas, plugins ou módulos, e os hooks da aplicação, que são definidos no core da aplicação.
 
 ### Template Hooks
-Os template hooks são definidos chamando o método `applyTemplateHook` do tema, que recebe 2 parâmetros para nomear o hook (`$name` e `$sufix`), além dos argumentos que serão passados para o callback *enganchado*. Os hooks definidos por este método receberão o nome `template(controllerId.actionName.nome-do-hook):sufix`. Costuma-se utilizar 4 sufixos para cada nome de hook: `before`, `begin`, `end`, `after`, como no exemplo abaixo, possibilitando que sejam incluídos código antes, no início, no fim ou depois da div:
+Os template hooks são definidos chamando o método `applyTemplateHook` do tema, que recebe 2 parâmetros para nomear o hook (`$name` e `$sufix`), além dos argumentos que serão passados para o callback *enganchado*. Os hooks definidos por este método receberão o nome `template(controllerId.actionName.nome-do-hook):sufix`. Costuma-se utilizar 4 sufixos para cada nome de hook: `before`, `begin`, `end`, `after`, como no exemplo abaixo, possibilitando que sejam incluidos código antes, no início, no fim ou depois da div:
 
 ```PHP
 <?php $this->applyTemplateHook('minha-div', 'before') ?>
@@ -871,7 +875,7 @@ As modais de criação de entidade implementadas na versão v5.0.0 do Mapas Cult
 </div>
 ```
 ## Resolução de nome de arquivo
-Os arquivos de layout, visão, template parts e assets podem estar nas pastas do tema pai (BaseV1), do tema filho implementado, de um módulo ou de um plugin. Os temas, plugins e módulos incluem/registram seu caminho no tema ativo chamadno a função `addPath` que cria um pilha de caminhos, dessa maneira quando um tema precisa utilizar um arquivo ele chama a função `resolveFilename` que passa pela pilha de caminhos procurando o arquivo. É importante observar que é uma pilha e não uma fila, ou seja o último caminho que foi incluído será o primeiro a ser pesquisado.
+Os arquivos de layout, visão, template parts e assets podem estar nas pastas do tema pai (BaseV1), do tema filho implementado, de um módulo ou de um plugin. Os temas, plugins e módulos incluem/registram seu caminho no tema ativo chamadno a função `addPath` que cria um pilha de caminhos, dessa maneira quando um tema precisa utilizar um arquivo ele chama a função `resolveFilename` que passa pela pilha de caminhos procurando o arquivo. É importante observar que é uma pilha e não uma fila, ou seja o último caminho que foi incluido será o primeiro a ser pesquisado.
 
 - `addPath` - adiciona um caminho à pilha de caminhos de resolução de nome de arquivos.
 - `resolveFilename` - busca o arquivo na pilha de caminhos
@@ -962,6 +966,85 @@ MapasCulturais.gettext.minhaFuncionalidade = {
 ## Herança - estendendo um tema
 @todo
 # Encontro 5: Frontend dos temas 
-em construção.
+## Sass
+O Mapas Culturais utiliza o [Sass](https://sass-lang.com/) (versão 3.4 em Ruby) como linguagem para escrita dos estilos.
+
+### Compilando o Saas
+Há dois scripts que auxiliam no desenvolvimento, um para compilar o css e outro para observar os arquivos por modificações e compilar o css sempre que algum arquivo seja alterado. Ambos os scripts ficam na pasta [scripts](https://github.com/mapasculturais/mapasculturais/tree/develop/scripts) do repositório. (Dentro do container docker esta pasta encontra-se em `/var/www/scripts`) 
+- [scripts/compile-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/scripts/compile-sass.sh)
+- [scripts/watch-active-theme-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/scripts/watch-active-theme-sass.sh)
+
+Quando para o desenvolvimento estiver sendo utilizado o `dev-scripts/start-dev.sh`, pode-se utilizar os scripts abaixo para chamar os scripts mencionados acima:
+- [dev-scripts/compile-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/dev-scripts/compile-sass.sh) - executa o `scripts/compile-sass.sh` dentro do container.
+- [dev-scripts/watch-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/dev-scripts/watch-sass.sh) - executa o `scripts/watch-active-theme-sass.sh` dentro do container.
+
+### Pastas e arquivos (BaseV1)
+Os arquivos do Sass ficam na pasta [assets/css/sass](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass) do tema ***BaseV1*** e dentro desta pasta há a seguinte estrutura:
+- [application](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/application) - Estilos para componentes que são utilizados somente em componentes específicos da aplicação;
+- [components](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/components) - Estilos para componentes que podem ser reutilizados em toda a aplicação;
+- [modules](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/modules) - Estilos básicos aplicados nos seletores dos elementos html e classes auxiliares;
+- [vendor](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/vendor) - Estilos que sobrescrevem os estilos dos componentes de terceiros;
+- [globals](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/globals) - Códigos Sass que são utilizados por todos os arquivos sass, como funções e variáveis;
+- [main.scss](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/main.scss) - este é o arquivo principal que é compilado e o papel dele é só incluir os arquivos das pastas acima na ordem correta.
+
+### Customizando os estilos no tema filho
+Os arquivos Sass dos temas filhos do BaseV1 devem ficar na pasta `assets/css/sass` e comumente são utilizados apenas 3 arquivos `.scss` para a customização, como no exemplo do tema [Sobral](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/Sobral/assets/css/sass):
+- [_variables.scss](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/themes/Sobral/assets/css/sass/_variables.scss) - utilizado para sobrescrever os valores das variáveis do tema BaseV1 e deve ser incluido antes da inclusão do scss do BaseV1;
+- [_overrides.scss](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/themes/Sobral/assets/css/sass/_overrides.scss) - utilizado para sobrescrever os estilos definidos pelo BaseV1, ou dos vendor, e deve ser incluido depois da inclusão do scss do BaseV1;
+- [main.scss](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/themes/Sobral/assets/css/sass/main.scss) - arquivo principa que é compilado e tem como papel incluir os 2 arquivos acima além do scss do tema BaseV1, como no exemplo abaixo:
+   ```CSS
+   @import "variables";
+   /* caminho até o main.scss do BaseV1 */
+   @import "../../../../BaseV1/assets/css/sass/main";
+   @import "overrides";
+   ```
+
+## Javascript
+- `MapasCulturais.auth.require` - Requer autenticação antes de executar uma função enviada por parâmetro, abrindo tela de login se o usuário nào estiver autenticado:
+  ```Javascript
+  MapasCulturais.auth.require(function () {
+     alert('alerta somente para usuários logados');
+  });
+  ```
+- `MapasCulturais.createUrl` - Cria a url para uma rota dado `controller_id`, `action_name` e parâmetros para url, como nos exemplos abaixo;
+  ```Javascript
+  MapasCulturais.createUrl('panel', 'index') // http://localhost/painel/
+  MapasCulturais.createUrl('agent', 'single', [1]) // http://localhost/agente/1
+  MapasCulturais.createUrl('agent', 'edita', [1]) // http://localhost/agentes/edita/1
+  MapasCulturais.createUrl('site', 'teste', {'chave': 'valor', 'outra-chave': 'outro-valor'}) // http://localhost/site/teste/chave:valor/outra-chave:outro-valor/
+
+  ```
+- `MapasCulturais.Messages` - Exibe mensagens para o usuário (somente nas páginas das entidades).
+   ```Javascript
+   MapasCulturais.Messages.alert('Mensagem de alerta');
+   MapasCulturais.Messages.error('Mensagem de erro');
+   MapasCulturais.Messages.success('Mensagem de sucesso');
+   MapasCulturais.Messages.help('Mensagem de ajuda');
+   ```
+- `MapasCulturais.Modal` - Componente JS que implementa e inicializa as modais;
+  ```HTML
+  @todo: exemplo de html de uma modal
+  ```
+- `MapasCulturais.EditBox` - Componente JS que implementa e inicializa as caixinhas de edição;
+  ```HTML
+  @todo: exemplo de html de uma editbox
+  ```
+- `MapasCulturais.Remove` - Componente JS que implementa link para deleção de item (file, metalist, eventOccurrence); Após deleção, remove o item da lista.
+   ```PHP
+   <?php foreach($files as $file): ?>
+      <li id="file-<?=$file->id ?>">
+         <a href="<?=$file->url;?>"> <?=$file->name;?> </a>
+         <a data-href="<?php echo $download->deleteUrl?>" data-target="#file-<?=$file->id ?>" data-configm-message="Remover este arquivo?" class="js-remove-item delete">deletar</a>
+      </li>
+   <?php endforeach; ?>
+   ```
+- `MapasCulturais.AjaxUploader` - Implementa modal para upload de arquivos via ajax.
+- `MapasCulturais.Video` - Implementa componente de vídeos das páginas das entidades.
+- `MapasCulturais.Search` - Implementa campo de busca de entidade, utilizado por exemplo na seleção do owner agent, do projeto dos eventos, do projeto e espaço pai, etc.
+- `MapasCulturais.cookies` - Implementa um getter e um setter para manipular cookies pelo js.
+- `MapasCulturais.Editables` - Componente JS que inicializa os xeditables e implementa o salvamento das págians de ediçào das entidades;
+- `MapasCulturais.MetalistManager` - Componente JS que implementa e inicializa os componentes de metalist (download e vídeos) das páginas de editção das entidades.
+## XEditable
+## AngularJs
 # Encontro 6: Plugins
 em construção.
