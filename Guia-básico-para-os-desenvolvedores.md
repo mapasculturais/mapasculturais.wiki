@@ -26,10 +26,10 @@
    5. [jsObject](#jsobject)
    6. [localização](#localização)
 5. [encontro 5: Frontend dos temas](#encontro-5-frontend-dos-temas)
-   1. Sass
-   2. Javascript
-   3. XEditable
-   4. AngularJs
+   1. [Sass](#sass)
+   2. [Javascript](#javascript)
+   3. [X-editable](#x-editable)
+   4. [AngularJs](#angularjs)
    
 6. [encontro 6: plugins](#encontro-6-plugins)
    1. adicionando controller angular
@@ -1000,51 +1000,170 @@ Os arquivos Sass dos temas filhos do BaseV1 devem ficar na pasta `assets/css/sas
    ```
 
 ## Javascript
-- `MapasCulturais.auth.require` - Requer autenticação antes de executar uma função enviada por parâmetro, abrindo tela de login se o usuário nào estiver autenticado:
+### `MapasCulturais.auth.require`
+Requer autenticação antes de executar uma função enviada por parâmetro, abrindo tela de login se o usuário nào estiver autenticado:
   ```Javascript
   MapasCulturais.auth.require(function () {
      alert('alerta somente para usuários logados');
   });
   ```
-- `MapasCulturais.createUrl` - Cria a url para uma rota dado `controller_id`, `action_name` e parâmetros para url, como nos exemplos abaixo;
-  ```Javascript
-  MapasCulturais.createUrl('panel', 'index') // http://localhost/painel/
-  MapasCulturais.createUrl('agent', 'single', [1]) // http://localhost/agente/1
-  MapasCulturais.createUrl('agent', 'edita', [1]) // http://localhost/agentes/edita/1
-  MapasCulturais.createUrl('site', 'teste', {'chave': 'valor', 'outra-chave': 'outro-valor'}) // http://localhost/site/teste/chave:valor/outra-chave:outro-valor/
 
-  ```
-- `MapasCulturais.Messages` - Exibe mensagens para o usuário (somente nas páginas das entidades).
-   ```Javascript
-   MapasCulturais.Messages.alert('Mensagem de alerta');
-   MapasCulturais.Messages.error('Mensagem de erro');
-   MapasCulturais.Messages.success('Mensagem de sucesso');
-   MapasCulturais.Messages.help('Mensagem de ajuda');
-   ```
-- `MapasCulturais.Modal` - Componente JS que implementa e inicializa as modais;
-  ```HTML
-  @todo: exemplo de html de uma modal
-  ```
-- `MapasCulturais.EditBox` - Componente JS que implementa e inicializa as caixinhas de edição;
-  ```HTML
-  @todo: exemplo de html de uma editbox
-  ```
-- `MapasCulturais.Remove` - Componente JS que implementa link para deleção de item (file, metalist, eventOccurrence); Após deleção, remove o item da lista.
-   ```PHP
-   <?php foreach($files as $file): ?>
-      <li id="file-<?=$file->id ?>">
-         <a href="<?=$file->url;?>"> <?=$file->name;?> </a>
-         <a data-href="<?php echo $download->deleteUrl?>" data-target="#file-<?=$file->id ?>" data-configm-message="Remover este arquivo?" class="js-remove-item delete">deletar</a>
-      </li>
-   <?php endforeach; ?>
-   ```
-- `MapasCulturais.AjaxUploader` - Implementa modal para upload de arquivos via ajax.
-- `MapasCulturais.Video` - Implementa componente de vídeos das páginas das entidades.
-- `MapasCulturais.Search` - Implementa campo de busca de entidade, utilizado por exemplo na seleção do owner agent, do projeto dos eventos, do projeto e espaço pai, etc.
-- `MapasCulturais.cookies` - Implementa um getter e um setter para manipular cookies pelo js.
-- `MapasCulturais.Editables` - Componente JS que inicializa os xeditables e implementa o salvamento das págians de ediçào das entidades;
-- `MapasCulturais.MetalistManager` - Componente JS que implementa e inicializa os componentes de metalist (download e vídeos) das páginas de editção das entidades.
-## XEditable
+### `MapasCulturais.createUrl`
+Cria a url para uma rota dado `controller_id`, `action_name` e parâmetros para url, como nos exemplos abaixo;
+```Javascript
+MapasCulturais.createUrl('panel', 'index') // http://localhost/painel/
+MapasCulturais.createUrl('agent', 'single', [1]) // http://localhost/agente/1
+MapasCulturais.createUrl('agent', 'edita', [1]) // http://localhost/agentes/edita/1
+MapasCulturais.createUrl('site', 'teste', {'chave': 'valor', 'outra-chave': 'outro-valor'}) // http://localhost/site/teste/chave:valor/outra-chave:outro-valor/
+```
+
+### `MapasCulturais.Messages`
+Exibe mensagens para o usuário (somente nas páginas das entidades).
+```Javascript
+MapasCulturais.Messages.alert('Mensagem de alerta');
+MapasCulturais.Messages.error('Mensagem de erro');
+MapasCulturais.Messages.success('Mensagem de sucesso');
+MapasCulturais.Messages.help('Mensagem de ajuda');
+```
+
+### `MapasCulturais.Modal`
+Componente JS que implementa e inicializa as modais.
+```HTML
+@todo: exemplo de html de uma modal
+```
+
+### `MapasCulturais.EditBox` 
+Componente JS que implementa e inicializa as caixinhas de edição.
+```HTML
+@todo: exemplo de html de uma editbox
+```
+
+### `MapasCulturais.Remove` 
+Componente JS que implementa link para deleção de item (file, metalist, eventOccurrence); Após deleção, remove o item da lista.
+```PHP
+<?php foreach($files as $file): ?>
+   <li id="file-<?=$file->id ?>">
+      <a href="<?=$file->url;?>"> <?=$file->name;?> </a>
+      <a class="js-remove-item delete"
+         data-href="<?php echo $download->deleteUrl?>" 
+         data-target="#file-<?=$file->id ?>" 
+         data-configm-message="Remover este arquivo?"> deletar </a>
+   </li>
+<?php endforeach; ?>
+```
+### `MapasCulturais.AjaxUploader`
+Implementa modal para upload de arquivos via ajax.
+
+### `MapasCulturais.Video`
+Implementa componente de vídeos das páginas das entidades.
+
+### `MapasCulturais.Search` 
+Implementa campo de busca de entidade, utilizado por exemplo na seleção do owner agent, do projeto dos eventos, do projeto e espaço pai, etc.
+
+### `MapasCulturais.cookies` 
+Implementa um getter e um setter para manipular cookies pelo js.
+
+### `MapasCulturais.Editables`
+Componente JS que inicializa os xeditables e implementa o salvamento das págians de ediçào das entidades.
+
+### `MapasCulturais.MetalistManager` 
+Componente JS que implementa e inicializa os componentes de metalist (download e vídeos) das páginas de editção das entidades.
+## X-editable
+O [X-editable](https://vitalets.github.io/x-editable/) é uma biblioteca para `edit in-place` ou seja, para criar elementos httml editáveis. É o biblioteca utilizada nas páginas de edição das entidades e no Mapas Culturais é implementada uma abstração em cima da biblioteca para facilitar sua utilização.
+
+### Campo de texto simples `<input>`
+```HTML
+<span class="js-editable required" 
+   data-edit="nomeCompleto" 
+   data-original-title="Nome Completo" 
+   data-emptytext="Informe seu nome completo">
+      [Valor atual do campo ou metadado, ou vazio se não estiver preenchido]
+</span>
+```
+
+### Campo de texto `<textarea>`
+```HTML
+<!-- campo COM limite de caracteres e exibição dos botões -->
+<span 
+   class="js-editable required" 
+   data-edit="shortDescription" 
+   data-original-title="Descrição Curta" 
+   data-emptytext="Insira uma descrição curta" 
+   data-showButtons="bottom" 
+   data-tpl='<textarea maxlength="400"></textarea>'>
+   [Texto atual ou vazio]
+</span>
+
+<!-- campo SEM limite de caracteres e SEM exibição dos botões -->
+<span class="js-editable" 
+   data-edit="longDescription" 
+   data-original-title="Descrição Longa" 
+   data-emptytext="Insira uma descrição longa">
+   [Texto atual ou vazio]
+</span>
+```
+### Campo de seleção `<select>`
+As opções do select são obtidas do registro do metadado.
+```HTML
+<span class="js-editable" 
+   data-edit="genero" 
+   data-original-title="Gênero" 
+   data-emptytext="Selecione o gênero">
+      [Valor atual ou vazio]
+</span>
+```
+### Campo de data `datepicker`
+```HTML
+<span class="js-editable" 
+   data-type="date" 
+   data-value="2021-09-08" 
+   data-edit="dataDeNascimento" 
+   data-viewformat="dd/mm/yyyy" 
+   data-showbuttons="false" 
+   data-original-title="Data de Nascimento" 
+   data-emptytext="Insira a data de nascimento">
+   <!-- 
+      O valor aqui é somente para apresentação quando a página não está em modo de edição e 
+      é sobrescrito pelo valor do `data-value` formatato como configurado em `data-viewformat`
+    -->
+   08/09/2021 
+</span>
+```
 ## AngularJs
+### Diretiva EditBox `<edit-box>`
+```HTML
+<a ng-click="editbox.open('id-da-caixa', $event)" title="Abrir EditBox">abrir</a>
+
+<edit-box 
+   id="id-da-caixa" 
+   position="right" 
+   title="Título da caixa" 
+   spinner-condition="data.processando"
+   cancel-label="Fechar" 
+   submit-label="Enviar"
+   on-open="" 
+   on-cancel="" 
+   on-submit="" 
+   close-on-cancel='true'>
+   <h1>Conteúdo</h1>
+</edit-box>
+```
+### Diretiva mcSelect `<mc-select>`
+```HTML
+@todo
+```
+### Diretiva multiselect `<multiselect>`
+```
+@todo
+```
+### Diretiva editableMultiselect `<editable-multiselect>`
+```HTML
+<editable-multiselect 
+   entity-property="acessibilidade_fisica" 
+   empty-label="Selecione" 
+   allow-other="true" 
+   box-title="Acessibilidade física:">
+</editable-multiselect>
+```
 # Encontro 6: Plugins
 em construção.
