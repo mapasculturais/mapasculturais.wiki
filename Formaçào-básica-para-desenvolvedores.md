@@ -37,9 +37,9 @@
 
 
 # Encontro 1: Introdução
-[![vídeo encontro 1](https://img.youtube.com/vi/l_178OxSuoM/0.jpg)](https://www.youtube.com/watch?v=l_178OxSuoM)
-
 O intuito do primeiro encontro é prepara o desenvolvedor para a jornada que se inicia. Considera-se que o desenvolvedor possua conhecimento ao menos intermediário de PHP, orientação a objetos, Git e SQL (PostgresSQL) e tenha o docker e o docker-compose funcionando em seu computador, de preferência em ambiente Linux ou MacOS.
+
+[assista ao vídeo do encontro](https://www.youtube.com/watch?v=l_178OxSuoM)
 
 ## Tecnologias envolvidas
 No backend o Mapas Culturais é desenvolvido em PHP utilizando o [Slim v2](https://www.slimframework.com/docs/v2/) como microframework e o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, entre outras bibliotecas como o [Respect\Validation](https://respect-validation.readthedocs.io/)
@@ -246,7 +246,7 @@ echo $obj->nome; // imprimirá 'TESTE';
 ```
 
 # Encontro 2: Entidades
-[![vídeo encontro 2](https://img.youtube.com/vi/YiahGRWbkQE/0.jpg)](https://www.youtube.com/watch?v=YiahGRWbkQE)
+[assista ao vídeo do encontro](https://www.youtube.com/watch?v=YiahGRWbkQE)
 
 O Mapas Culturais utiliza o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, e para o Doctrine as entidades representam um mapeamento entre o modelo orientado a objetos e o modelo relacional do banco de dados. Uma classe de entidade representa uma tabela enquanto uma instância dessa classe representa uma entrada nesta tabela.
 
@@ -480,7 +480,7 @@ Os seguintes traits estão disponíveis e são utilizados nas diversas entidades
 - [EntityTypes](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTypes.php) - Implementa o campo `type` nas entidades. Utilizado em `Agent`, `EvaluationMethodConfiguration`, `Event`, `Opportunity`, `Project` e `Space`. 
 
 # Encontro 3: Controladores
-[![vídeo encontro 3](https://img.youtube.com/vi/1w4GleTB6_c/0.jpg)](https://www.youtube.com/watch?v=1w4GleTB6_c)
+[assista ao vídeo do encontro](https://www.youtube.com/watch?v=1w4GleTB6_c)
 
 Os controladores são instâncias de classes que estendem a classe abstrata [MapasCulturais\Controler](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Controller.php) e precisam ser registrados na aplicação.
 
@@ -716,7 +716,7 @@ Tendo registrado o grupo, pode-se fazer upload do arquivo utilizando um campo fi
 <input type="file" name="foto-do-documento" >
 ```
 # Encontro 4: Backend dos temas 
-[![vídeo encontro 4](https://img.youtube.com/vi/awh2ThRgv20/0.jpg)](https://www.youtube.com/watch?v=awh2ThRgv20)
+[assista ao vídeo do encontro](https://www.youtube.com/watch?v=awh2ThRgv20)
 
 O objetivo deste encontro é fazer um overview da estrutura dos temas do Mapas Culturais no nível do PHP.
 ## Layouts, Visões e Template parts
@@ -974,7 +974,7 @@ MapasCulturais.gettext.minhaFuncionalidade = {
 ## Herança - estendendo um tema
 @todo
 # Encontro 5: Frontend dos temas 
-[![vídeo encontro 5](https://img.youtube.com/vi/MJ8s0s_jOzE/0.jpg)](https://www.youtube.com/watch?v=MJ8s0s_jOzE)
+[assista ao vídeo do encontro](https://www.youtube.com/watch?v=MJ8s0s_jOzE)
 
 ## Sass
 O Mapas Culturais utiliza o [Sass](https://sass-lang.com/) (versão 3.4 em Ruby) como linguagem para escrita dos estilos.
