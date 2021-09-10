@@ -1,5 +1,3 @@
-# Bem-vinde ao wiki de documentação do Mapas
-
 Este wiki está dividido em três grandes seções:
 
 1. [Documentação para desenvolvedores](Documentação-para-desenvolvedores) abordando desde a configuração do ambiente de desenvolvimento, documentação das APIs de escrita e leitura, desenvolvimento de plugins e temas, até aspectos mais internos da aplicação.
