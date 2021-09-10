@@ -1,3 +1,3 @@
 - [Documentação da API](api)
-- [Formação básica para desenvolvedor](Formaçào-básica-para-desenvolvedores)
+- [Formação básica para desenvolvedor](Formação-básica-para-desenvolvedores)
 - [Guia avançado para o desenvolvedor](Guia-avançado-para-os-desenvolvedores)
