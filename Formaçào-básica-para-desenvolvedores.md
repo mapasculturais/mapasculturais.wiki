@@ -1,4 +1,4 @@
-1. [encontro 1: introdução](#encontro-1-introdução)
+1. [introdução](#introdução)
    1. [Tecnologias envolvidas](#tecnologias-envolvidas)
    2. [Entidades principais e secundárias e diagrama de relacionamento de entidade](#entidades-principais-e-secundárias-e-diagrama-de-relacionamento-de-entidade)
    3. [Subindo ambiente de desenvolvimento](#subindo-ambiente-de-desenvolvimento)
@@ -6,40 +6,40 @@
    5. [Ciclo de vida da aplicação](#ciclo-de-vida-da-aplicação)
    6. [Visão geral dos hooks](#visão-geral-dos-hooks)
    7. [MagicGetter e MagicSetter](#magicgetter-e-magicsetter)
-2. [encontro 2: entidades](#encontro-2-entidades)
+2. [entidades](#entidades)
    1. [Trabalhando com entidades (CRUD e os repositórios)](#trabalhando-com-entidades-crud-e-os-repositórios)
    2. [Permissões no nível do modelo e diagrama de permissões](#permissões-no-nível-do-modelo-e-diagrama-de-permissões)
    3. [Metadados, taxonomias e termos, arquivos](#metadados-taxonomias-e-termos-arquivos)
    4. [Traits de entidades](#traits-de-entidades)
-3. [encontro 3: controladores](#encontro-3-controladores)
+3. [controladores](#controladores)
    1. [Registrando um controlador](#registrando-um-controlador)
    2. [Criando uma rota (GET, POST, PUT, PATCH, DELETE, ALL)](#criando-uma-rota-get-post-put-patch-delete-all)
    3. [Retornando JSON, erro ou renderizando visão](#retornando-json-erro-ou-renderizando-visão)
    4. [EntityController](#entitycontroller)
    5. [Requerendo autenticação e checagem de permissão](#requerendo-autenticação-e-checagem-de-permissão)
    6. [Traits de controladores](#traits-de-controladores)
-4. [encontro 4: Backend dos temas](#encontro-4-backend-dos-temas)
+4. [Backend dos temas](#backend-dos-temas)
    1. [Layouts, Visões e Template parts](#layouts-visões-e-template-parts)
    2. [Funções de template](#funções-de-template)
    3. [Resolução de nome de arquivo](#resolução-de-nome-de-arquivo)
    4. [Assets](#assets)
    5. [jsObject](#jsobject)
    6. [localização](#localização)
-5. [encontro 5: Frontend dos temas](#encontro-5-frontend-dos-temas)
+5. [Frontend dos temas](#frontend-dos-temas)
    1. [Sass](#sass)
    2. [Javascript](#javascript)
    3. [X-editable](#x-editable)
    4. [AngularJs](#angularjs)
    
-6. [encontro 6: plugins](#encontro-6-plugins)
+6. [plugins](#plugins)
    1. adicionando controller angular
    2. em construção...
 
 
-# Encontro 1: Introdução
-[assista ao vídeo do encontro](https://www.youtube.com/watch?v=l_178OxSuoM)
+# Introdução
+[assista ao vídeo](https://www.youtube.com/watch?v=l_178OxSuoM)
 
-O intuito do primeiro encontro é prepara o desenvolvedor para a jornada que se inicia. Considera-se que o desenvolvedor possua conhecimento ao menos intermediário de PHP, orientação a objetos, Git e SQL (PostgresSQL) e tenha o docker e o docker-compose funcionando em seu computador, de preferência em ambiente Linux ou MacOS.
+O intuito deste primeiro primeiro capítulo é prepara o desenvolvedor para a jornada que se inicia. Considera-se que o desenvolvedor possua conhecimento ao menos intermediário de PHP, orientação a objetos, Git e SQL (PostgresSQL) e tenha o docker e o docker-compose funcionando em seu computador, de preferência em ambiente Linux ou MacOS.
 
 ## Tecnologias envolvidas
 No backend o Mapas Culturais é desenvolvido em PHP utilizando o [Slim v2](https://www.slimframework.com/docs/v2/) como microframework e o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, entre outras bibliotecas como o [Respect\Validation](https://respect-validation.readthedocs.io/)
@@ -245,8 +245,8 @@ $obj->nome = 'teste';
 echo $obj->nome; // imprimirá 'TESTE';
 ```
 
-# Encontro 2: Entidades
-[assista ao vídeo do encontro](https://www.youtube.com/watch?v=YiahGRWbkQE)
+# Entidades
+[assista ao vídeo](https://www.youtube.com/watch?v=YiahGRWbkQE)
 
 O Mapas Culturais utiliza o [Doctrine](https://www.doctrine-project.org/index.html) como ORM, e para o Doctrine as entidades representam um mapeamento entre o modelo orientado a objetos e o modelo relacional do banco de dados. Uma classe de entidade representa uma tabela enquanto uma instância dessa classe representa uma entrada nesta tabela.
 
@@ -357,7 +357,7 @@ class Agent {
 $agent->canUser('doSomething'); // retorna true se o usuário logado for admin, false de outra forma
 ```
 
-Pode-se verificar a permissão antes de efetuar uma operação utilizando o método `checkPermission`, que dispara uma exceção de `PermissionDenied` quando o método canUser da permissão retornar false. Esta função é muito útil nos controladores, como veremos no próximo encontro.
+Pode-se verificar a permissão antes de efetuar uma operação utilizando o método `checkPermission`, que dispara uma exceção de `PermissionDenied` quando o método canUser da permissão retornar false. Esta função é muito útil nos controladores, como veremos no próximo capítulo.
 
 ```PHP
 $agent->checkPermission('doSomething'); // dispara a exceção se o usuário logado não for um admin
@@ -479,8 +479,8 @@ Os seguintes traits estão disponíveis e são utilizados nas diversas entidades
 - [EntityTaxonomies](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTaxonomies.php) - Implementa a funcionalidade de aplicar termos de taxonomias (tags, linguagem, área de atuação) nas entidades. Utilizado nas entidades `Agent`, `Event`, `Opportunity`, `Project` e `Space`.
 - [EntityTypes](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Traits/EntityTypes.php) - Implementa o campo `type` nas entidades. Utilizado em `Agent`, `EvaluationMethodConfiguration`, `Event`, `Opportunity`, `Project` e `Space`. 
 
-# Encontro 3: Controladores
-[assista ao vídeo do encontro](https://www.youtube.com/watch?v=1w4GleTB6_c)
+# Controladores
+[assista ao vídeo](https://www.youtube.com/watch?v=1w4GleTB6_c)
 
 Os controladores são instâncias de classes que estendem a classe abstrata [MapasCulturais\Controler](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Controller.php) e precisam ser registrados na aplicação.
 
@@ -715,10 +715,10 @@ Tendo registrado o grupo, pode-se fazer upload do arquivo utilizando um campo fi
 ```HTML
 <input type="file" name="foto-do-documento" >
 ```
-# Encontro 4: Backend dos temas 
-[assista ao vídeo do encontro](https://www.youtube.com/watch?v=awh2ThRgv20)
+# Backend dos temas 
+[assista ao vídeo](https://www.youtube.com/watch?v=awh2ThRgv20)
 
-O objetivo deste encontro é fazer um overview da estrutura dos temas do Mapas Culturais no nível do PHP.
+O objetivo deste capítulo é fazer um overview da estrutura dos temas do Mapas Culturais no nível do PHP.
 ## Layouts, Visões e Template parts
 Quando o controlador chama a renderização de uma visão, o HTML resultante é enviado para o arquivo de layout.
 ### Layouts
@@ -973,8 +973,8 @@ MapasCulturais.gettext.minhaFuncionalidade = {
 ```
 ## Herança - estendendo um tema
 @todo
-# Encontro 5: Frontend dos temas 
-[assista ao vídeo do encontro](https://www.youtube.com/watch?v=MJ8s0s_jOzE)
+# Frontend dos temas 
+[assista ao vídeo](https://www.youtube.com/watch?v=MJ8s0s_jOzE)
 
 ## Sass
 O Mapas Culturais utiliza o [Sass](https://sass-lang.com/) (versão 3.4 em Ruby) como linguagem para escrita dos estilos.
@@ -1175,5 +1175,5 @@ As opções do select são obtidas do registro do metadado.
    box-title="Acessibilidade física:">
 </editable-multiselect>
 ```
-# Encontro 6: Plugins
+# Plugins
 em construção.
