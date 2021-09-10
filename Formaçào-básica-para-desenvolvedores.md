@@ -32,8 +32,14 @@
    4. [AngularJs](#angularjs)
    
 6. [Plugins](#plugins)
-   1. adicionando controller angular
-   2. em construção...
+   1. [Base do plugin e como habilitar ele na aplicação](#base-do-plugin-e-como-habilitar-ele-na-aplicação)
+   2. [Configurações de um plugin](#configurações-de-um-plugin)
+   3. [Utilizando hooks](#utilizando-hooks)
+   4. [Registrando metadados](#registrando-metadados)
+   5. [Criando um controlador](#criando-um-controlador)
+   6. [Criando uma entidade](#criando-uma-entidade)
+   7. [Criando EntityController para a entidade criada](#criando-entitycontroller-para-a-entidade-criada)
+   8. [Criando módulo AngularJs](#criando-módulo-angularjs)
 
 
 # Introdução
