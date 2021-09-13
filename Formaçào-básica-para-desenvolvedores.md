@@ -70,10 +70,10 @@ Cada uma das entidades principais conta com uma entidade auxiliar para salvament
 - [PermissionCache](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/PermissionCache.php) e [PermissionCachePending](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/lib/MapasCulturais/Entities/PermissionCachePending.php) - Cache de permissão
 
 Diagrama de Relacionamento de Entidade
-![Diagrama de Relacionamento de Entidade](https://github.com/mapasculturais/mapasculturais/raw/develop/documentation/ERD.png)
+![Diagrama de Relacionamento de Entidade](https://github.com/mapasculturais/mapasculturais/raw/master/documentation/ERD.png)
 
 ## Subindo ambiente de desenvolvimento
-Após clonar o [repositório](https://github.com/mapasculturais/mapasculturais/) do Mapas Culturais, entre pela linha de comando na pasta [dev-scripts](https://github.com/mapasculturais/mapasculturais/tree/develop/dev-scripts) e execute o script [start-dev.sh](https://github.com/mapasculturais/mapasculturais/blob/master/dev-scripts/start-dev.sh). Este script utiliza o Docker Compose para iniciar o ambiente utilizando o [Dockerfile de desenvolvimento](https://github.com/mapasculturais/mapasculturais/blob/master/compose/local/Dockerfile), que é baseado no php7.2-cli e se utiliza do built-in web server do php e assim possibilitando a utilização do [PsySH](https://psysh.org/) no desenvolvimento.
+Após clonar o [repositório](https://github.com/mapasculturais/mapasculturais/) do Mapas Culturais, entre pela linha de comando na pasta [dev-scripts](https://github.com/mapasculturais/mapasculturais/tree/master/dev-scripts) e execute o script [start-dev.sh](https://github.com/mapasculturais/mapasculturais/blob/master/dev-scripts/start-dev.sh). Este script utiliza o Docker Compose para iniciar o ambiente utilizando o [Dockerfile de desenvolvimento](https://github.com/mapasculturais/mapasculturais/blob/master/compose/local/Dockerfile), que é baseado no php7.2-cli e se utiliza do built-in web server do php e assim possibilitando a utilização do [PsySH](https://psysh.org/) no desenvolvimento.
 
 ```
 dev-scripts]$ ./start-dev.sh
@@ -372,7 +372,7 @@ $agent->checkPermission('doSomething'); // dispara a exceção se o usuário log
 ### Agente Relacionado com Controle (permissão @control)
 @todo
 ### Diagrama de permissões.
-![](https://raw.githubusercontent.com/mapasculturais/mapasculturais/develop/documentation/permiss%C3%B5es.png)
+![](https://raw.githubusercontent.com/mapasculturais/mapasculturais/master/documentation/permiss%C3%B5es.png)
 
 
 ## Metadados, taxonomias e termos, arquivos
@@ -986,28 +986,28 @@ MapasCulturais.gettext.minhaFuncionalidade = {
 O Mapas Culturais utiliza o [Sass](https://sass-lang.com/) (versão 3.4 em Ruby) como linguagem para escrita dos estilos.
 
 ### Compilando o Saas
-Há dois scripts que auxiliam no desenvolvimento, um para compilar o css e outro para observar os arquivos por modificações e compilar o css sempre que algum arquivo seja alterado. Ambos os scripts ficam na pasta [scripts](https://github.com/mapasculturais/mapasculturais/tree/develop/scripts) do repositório. (Dentro do container docker esta pasta encontra-se em `/var/www/scripts`) 
-- [scripts/compile-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/scripts/compile-sass.sh)
-- [scripts/watch-active-theme-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/scripts/watch-active-theme-sass.sh)
+Há dois scripts que auxiliam no desenvolvimento, um para compilar o css e outro para observar os arquivos por modificações e compilar o css sempre que algum arquivo seja alterado. Ambos os scripts ficam na pasta [scripts](https://github.com/mapasculturais/mapasculturais/tree/master/scripts) do repositório. (Dentro do container docker esta pasta encontra-se em `/var/www/scripts`) 
+- [scripts/compile-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/master/scripts/compile-sass.sh)
+- [scripts/watch-active-theme-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/master/scripts/watch-active-theme-sass.sh)
 
 Quando para o desenvolvimento estiver sendo utilizado o `dev-scripts/start-dev.sh`, pode-se utilizar os scripts abaixo para chamar os scripts mencionados acima:
-- [dev-scripts/compile-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/dev-scripts/compile-sass.sh) - executa o `scripts/compile-sass.sh` dentro do container.
-- [dev-scripts/watch-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/develop/dev-scripts/watch-sass.sh) - executa o `scripts/watch-active-theme-sass.sh` dentro do container.
+- [dev-scripts/compile-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/master/dev-scripts/compile-sass.sh) - executa o `scripts/compile-sass.sh` dentro do container.
+- [dev-scripts/watch-sass.sh](https://github.com/mapasculturais/mapasculturais/blob/master/dev-scripts/watch-sass.sh) - executa o `scripts/watch-active-theme-sass.sh` dentro do container.
 
 ### Pastas e arquivos (BaseV1)
-Os arquivos do Sass ficam na pasta [assets/css/sass](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass) do tema ***BaseV1*** e dentro desta pasta há a seguinte estrutura:
-- [application](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/application) - Estilos para componentes que são utilizados somente em componentes específicos da aplicação;
-- [components](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/components) - Estilos para componentes que podem ser reutilizados em toda a aplicação;
-- [modules](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/modules) - Estilos básicos aplicados nos seletores dos elementos html e classes auxiliares;
-- [vendor](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/vendor) - Estilos que sobrescrevem os estilos dos componentes de terceiros;
-- [globals](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/globals) - Códigos Sass que são utilizados por todos os arquivos sass, como funções e variáveis;
-- [main.scss](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/BaseV1/assets/css/sass/main.scss) - este é o arquivo principal que é compilado e o papel dele é só incluir os arquivos das pastas acima na ordem correta.
+Os arquivos do Sass ficam na pasta [assets/css/sass](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/BaseV1/assets/css/sass) do tema ***BaseV1*** e dentro desta pasta há a seguinte estrutura:
+- [application](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/BaseV1/assets/css/sass/application) - Estilos para componentes que são utilizados somente em componentes específicos da aplicação;
+- [components](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/BaseV1/assets/css/sass/components) - Estilos para componentes que podem ser reutilizados em toda a aplicação;
+- [modules](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/BaseV1/assets/css/sass/modules) - Estilos básicos aplicados nos seletores dos elementos html e classes auxiliares;
+- [vendor](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/BaseV1/assets/css/sass/vendor) - Estilos que sobrescrevem os estilos dos componentes de terceiros;
+- [globals](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/BaseV1/assets/css/sass/globals) - Códigos Sass que são utilizados por todos os arquivos sass, como funções e variáveis;
+- [main.scss](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/BaseV1/assets/css/sass/main.scss) - este é o arquivo principal que é compilado e o papel dele é só incluir os arquivos das pastas acima na ordem correta.
 
 ### Customizando os estilos no tema filho
-Os arquivos Sass dos temas filhos do BaseV1 devem ficar na pasta `assets/css/sass` e comumente são utilizados apenas 3 arquivos `.scss` para a customização, como no exemplo do tema [Sobral](https://github.com/mapasculturais/mapasculturais/tree/develop/src/protected/application/themes/Sobral/assets/css/sass):
-- [_variables.scss](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/themes/Sobral/assets/css/sass/_variables.scss) - utilizado para sobrescrever os valores das variáveis do tema BaseV1 e deve ser incluido antes da inclusão do scss do BaseV1;
-- [_overrides.scss](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/themes/Sobral/assets/css/sass/_overrides.scss) - utilizado para sobrescrever os estilos definidos pelo BaseV1, ou dos vendor, e deve ser incluido depois da inclusão do scss do BaseV1;
-- [main.scss](https://github.com/mapasculturais/mapasculturais/blob/develop/src/protected/application/themes/Sobral/assets/css/sass/main.scss) - arquivo principa que é compilado e tem como papel incluir os 2 arquivos acima além do scss do tema BaseV1, como no exemplo abaixo:
+Os arquivos Sass dos temas filhos do BaseV1 devem ficar na pasta `assets/css/sass` e comumente são utilizados apenas 3 arquivos `.scss` para a customização, como no exemplo do tema [Sobral](https://github.com/mapasculturais/mapasculturais/tree/master/src/protected/application/themes/Sobral/assets/css/sass):
+- [_variables.scss](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/themes/Sobral/assets/css/sass/_variables.scss) - utilizado para sobrescrever os valores das variáveis do tema BaseV1 e deve ser incluido antes da inclusão do scss do BaseV1;
+- [_overrides.scss](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/themes/Sobral/assets/css/sass/_overrides.scss) - utilizado para sobrescrever os estilos definidos pelo BaseV1, ou dos vendor, e deve ser incluido depois da inclusão do scss do BaseV1;
+- [main.scss](https://github.com/mapasculturais/mapasculturais/blob/master/src/protected/application/themes/Sobral/assets/css/sass/main.scss) - arquivo principa que é compilado e tem como papel incluir os 2 arquivos acima além do scss do tema BaseV1, como no exemplo abaixo:
    ```CSS
    @import "variables";
    /* caminho até o main.scss do BaseV1 */
