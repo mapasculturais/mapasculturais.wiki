@@ -1,3 +1,3 @@
 - [Documentação da API](api)
 - [Formação básica para desenvolvedor](Formação-básica-para-desenvolvedores)
-- [Livro de receitas](Livro de receitas)
+- [Livro de receitas](Livro-de-receitas)
