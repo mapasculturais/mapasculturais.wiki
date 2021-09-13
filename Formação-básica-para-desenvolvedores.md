@@ -39,7 +39,6 @@
    5. [Criando um controlador](#criando-um-controlador)
    6. [Criando uma entidade](#criando-uma-entidade)
    7. [Criando EntityController para a entidade criada](#criando-entitycontroller-para-a-entidade-criada)
-   8. [Criando módulo AngularJs](#criando-módulo-angularjs)
 
 
 # Introdução
@@ -1476,4 +1475,3 @@ class Plugin extends \MapasCulturais\Plugin {
       $app->registerController('item', Controllers\Item::class);
    }
 ```
-## Criando módulo AngularJs
